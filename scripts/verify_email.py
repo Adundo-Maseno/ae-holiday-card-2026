@@ -239,9 +239,11 @@ def main() -> int:
         "rotate(-4.5deg)",
         "tabular-nums",
         f"{pages_base}/snowy-wood-bg.png",
-        "View this card in your browser",
+        "display: none; max-height: 0; overflow: hidden; mso-hide: all;",
     ]:
         assert token in email_html, f"Missing required CSS/email token in email-template.html: {token!r}"
+    assert "View this card in your browser" not in email_html, "Unexpected outer browser bar in email-template.html"
+    assert "#EDF2EC" not in email_html, "Unexpected outer #EDF2EC canvas wrapper in email-template.html"
 
     # Anti-AI-slop & forbidden pattern checks
     for forbidden in [
@@ -320,7 +322,7 @@ def main() -> int:
         "Dec 21, 2026 – Jan 6, 2027",
         "https://www.agri-experience.com",
         "https://adundo-maseno.github.io/ae-holiday-card-2026/assets",
-        "View this card in your browser",
+        "buildCardOnlyCopyHtml",
         "btn-copy",
         "btn-eml",
         "btn-html",

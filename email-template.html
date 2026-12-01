@@ -35,7 +35,7 @@
       padding: 0 !important;
       height: 100% !important;
       width: 100% !important;
-      background-color: #EDF2EC;
+      background-color: #FFFFFF;
       -webkit-font-smoothing: antialiased;
       -moz-osx-font-smoothing: grayscale;
       -webkit-text-size-adjust: 100%;
@@ -68,42 +68,16 @@
       line-height: inherit !important;
     }
 
-    /* Snow-Dusted Winter Mist Canvas */
-    .winter-canvas {
-      background-color: #EDF2EC;
-      background-image:
-        radial-gradient(circle at 14% 12%, rgba(212, 232, 214, 0.58) 0%, rgba(212, 232, 214, 0) 46%),
-        radial-gradient(circle at 86% 82%, rgba(206, 224, 236, 0.48) 0%, rgba(206, 224, 236, 0) 48%);
-    }
-
-    .browser-link {
-      display: inline-block;
-      box-sizing: border-box;
-      min-height: 44px;
-      padding: 12px 10px;
-      font-family: 'Plus Jakarta Sans', 'Segoe UI', Arial, Helvetica, sans-serif;
-      font-size: 12px;
-      line-height: 20px;
-      font-weight: 600;
-      color: #335415;
-      text-decoration: underline;
-      border-radius: 8px;
-    }
-    .browser-link:focus-visible {
-      outline: 2px solid #1B5F7A;
-      outline-offset: 2px;
-    }
-
-    /* Main 600px Frosted-Border Holiday Card */
+    /* Main 600px Standalone Frosted-Border Holiday Card */
     .glass-card {
       background-color: #FAFAFA;
       -webkit-backdrop-filter: blur(16px) saturate(125%);
       backdrop-filter: blur(16px) saturate(125%);
-      border: 2px solid rgba(255, 255, 255, 0.94) !important;
+      border: 1px solid #D8E2D7 !important;
       border-radius: 22px !important;
       box-shadow:
-        0 22px 48px rgba(34, 62, 24, 0.14),
-        0 4px 12px rgba(34, 62, 24, 0.07);
+        0 18px 40px rgba(34, 62, 24, 0.12),
+        0 4px 12px rgba(34, 62, 24, 0.06);
       overflow: hidden;
     }
 
@@ -415,7 +389,7 @@
     }
   </style>
 </head>
-<body id="body" width="100%" class="winter-canvas" style="margin: 0; padding: 0; background-color: #EDF2EC; word-spacing: normal;">
+<body id="body" width="100%" style="margin: 0; padding: 0; background-color: #FFFFFF; word-spacing: normal;">
   <!-- Hidden Inbox Preheader Text -->
   <div style="display: none; font-size: 1px; line-height: 1px; max-height: 0px; max-width: 0px; opacity: 0; overflow: hidden; mso-hide: all; font-family: 'Plus Jakarta Sans', 'Segoe UI', Arial, sans-serif;">
     <!-- EDIT: Preheader summary shown in inbox preview -->
@@ -423,33 +397,24 @@
     &zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;
   </div>
 
-  <!-- Full-Width Snow-Dusted Canvas Wrapper -->
+  <!-- Standalone Card Container -->
   <div role="main">
-    <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" class="winter-canvas" style="width: 100%; background-color: #EDF2EC; margin: 0; padding: 0;">
+    <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" style="width: 100%; background-color: #FFFFFF; margin: 0; padding: 0;">
       <tr>
-        <td align="center" valign="top" class="outer-pad" style="padding: 16px 14px 32px 14px;">
+        <td align="center" valign="top" class="outer-pad" style="padding: 12px 10px;">
           <!--[if mso]>
           <table role="presentation" align="center" border="0" cellspacing="0" cellpadding="0" width="600">
           <tr>
           <td align="center" valign="top" width="600">
           <![endif]-->
 
-          <!-- Subtle View-in-Browser Link -->
-          <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="600" style="width: 100%; max-width: 600px; margin: 0 auto 4px auto;">
-            <tr>
-              <td align="center" style="padding: 0;">
-                <a href="https://adundo-maseno.github.io/ae-holiday-card-2026/" target="_blank" rel="noopener noreferrer" class="browser-link" style="display: inline-block; box-sizing: border-box; min-height: 44px; padding: 12px 10px; font-family: 'Plus Jakarta Sans', 'Segoe UI', Arial, Helvetica, sans-serif; font-size: 12px; line-height: 20px; font-weight: 600; color: #335415; text-decoration: underline;">View this card in your browser</a>
-              </td>
-            </tr>
-          </table>
-
           <!-- Main 600px Two-Column Reference-Matched Holiday Card -->
-          <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="600" bgcolor="#FAFAFA" class="email-container glass-card anim-card" style="width: 100%; max-width: 600px; margin: 0 auto; background-color: #FAFAFA; border: 2px solid #FFFFFF; border-radius: 22px; overflow: hidden; box-shadow: 0 22px 48px rgba(34, 62, 24, 0.14);">
+          <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="600" bgcolor="#FAFAFA" class="email-container glass-card anim-card" style="width: 100%; max-width: 600px; margin: 0 auto; background-color: #FAFAFA; border: 1px solid #D8E2D7; border-radius: 22px; overflow: hidden; box-shadow: 0 18px 40px rgba(34, 62, 24, 0.12);">
 
             <!--[if !mso]><!-->
             <!-- Mobile-Only Top Evergreen Garland Banner (hidden on Desktop & Outlook, revealed <= 620px) -->
-            <tr class="mobile-garland-row">
-              <td colspan="2" align="center" valign="top" bgcolor="#FAFAFA" class="mobile-garland-cell" style="background-color: #FAFAFA; padding: 0; margin: 0; line-height: 0; font-size: 0;">
+            <tr class="mobile-garland-row" style="display: none; max-height: 0; overflow: hidden; mso-hide: all;">
+              <td colspan="2" align="center" valign="top" bgcolor="#FAFAFA" class="mobile-garland-cell" style="display: none; max-height: 0; overflow: hidden; mso-hide: all; background-color: #FAFAFA; padding: 0; margin: 0; line-height: 0; font-size: 0;">
                 <img src="https://adundo-maseno.github.io/ae-holiday-card-2026/assets/top-garland-mobile.png" width="600" height="140" alt="Festive evergreen pine branches decorated with pinecones, red berries, silver baubles, and crimson ornaments" class="mobile-garland-img" style="width: 100%; max-width: 600px; height: auto; display: block; border: 0;" />
               </td>
             </tr>

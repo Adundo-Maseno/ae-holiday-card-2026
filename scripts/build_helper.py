@@ -304,7 +304,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
     .preview-frame {
       border: 1.5px solid rgba(255, 255, 255, 0.90);
       border-radius: 22px;
-      background: #edf2ec;
+      background: #ffffff;
       box-shadow: 0 20px 44px rgba(34, 62, 24, 0.14);
       width: 680px;
       max-width: 100%;
@@ -548,7 +548,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
       padding: 0 !important;
       height: 100% !important;
       width: 100% !important;
-      background-color: #EDF2EC;
+      background-color: #FFFFFF;
       -webkit-font-smoothing: antialiased;
       -moz-osx-font-smoothing: grayscale;
       -webkit-text-size-adjust: 100%;
@@ -580,38 +580,15 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
       font-weight: inherit !important;
       line-height: inherit !important;
     }
-    .winter-canvas {
-      background-color: #EDF2EC;
-      background-image:
-        radial-gradient(circle at 14% 12%, rgba(212, 232, 214, 0.58) 0%, rgba(212, 232, 214, 0) 46%),
-        radial-gradient(circle at 86% 82%, rgba(206, 224, 236, 0.48) 0%, rgba(206, 224, 236, 0) 48%);
-    }
-    .browser-link {
-      display: inline-block;
-      box-sizing: border-box;
-      min-height: 44px;
-      padding: 12px 10px;
-      font-family: 'Plus Jakarta Sans', 'Segoe UI', Arial, Helvetica, sans-serif;
-      font-size: 12px;
-      line-height: 20px;
-      font-weight: 600;
-      color: #335415;
-      text-decoration: underline;
-      border-radius: 8px;
-    }
-    .browser-link:focus-visible {
-      outline: 2px solid #1B5F7A;
-      outline-offset: 2px;
-    }
     .glass-card {
       background-color: #FAFAFA;
       -webkit-backdrop-filter: blur(16px) saturate(125%);
       backdrop-filter: blur(16px) saturate(125%);
-      border: 2px solid rgba(255, 255, 255, 0.94) !important;
+      border: 1px solid #D8E2D7 !important;
       border-radius: 22px !important;
       box-shadow:
-        0 22px 48px rgba(34, 62, 24, 0.14),
-        0 4px 12px rgba(34, 62, 24, 0.07);
+        0 18px 40px rgba(34, 62, 24, 0.12),
+        0 4px 12px rgba(34, 62, 24, 0.06);
       overflow: hidden;
     }
     .desktop-garland-col {
@@ -936,28 +913,20 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
     &zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;
   </div>
   <div role="main">
-    <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" class="winter-canvas" style="width: 100%; background-color: #EDF2EC; margin: 0; padding: 0;">
+    <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" style="width: 100%; background-color: #FFFFFF; margin: 0; padding: 0;">
       <tr>
-        <td align="center" valign="top" class="outer-pad" style="padding: 16px 14px 32px 14px;">
+        <td align="center" valign="top" class="outer-pad" style="padding: 12px 10px;">
           <!--[if mso]>
           <table role="presentation" align="center" border="0" cellspacing="0" cellpadding="0" width="600">
           <tr>
           <td align="center" valign="top" width="600">
           <![endif]-->
 
-          <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="600" style="width: 100%; max-width: 600px; margin: 0 auto 4px auto;">
-            <tr>
-              <td align="center" style="padding: 0;">
-                <a href="${DEFAULT_WEB_VIEW_URL}" target="_blank" rel="noopener noreferrer" class="browser-link" style="display: inline-block; box-sizing: border-box; min-height: 44px; padding: 12px 10px; font-family: 'Plus Jakarta Sans', 'Segoe UI', Arial, Helvetica, sans-serif; font-size: 12px; line-height: 20px; font-weight: 600; color: #335415; text-decoration: underline;">View this card in your browser</a>
-              </td>
-            </tr>
-          </table>
-
-          <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="600" bgcolor="#FAFAFA" class="email-container glass-card anim-card" style="width: 100%; max-width: 600px; margin: 0 auto; background-color: #FAFAFA; border: 2px solid #FFFFFF; border-radius: 22px; overflow: hidden; box-shadow: 0 22px 48px rgba(34, 62, 24, 0.14);">
+          <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="600" bgcolor="#FAFAFA" class="email-container glass-card anim-card" style="width: 100%; max-width: 600px; margin: 0 auto; background-color: #FAFAFA; border: 1px solid #D8E2D7; border-radius: 22px; overflow: hidden; box-shadow: 0 18px 40px rgba(34, 62, 24, 0.12);">
 
             <!--[if !mso]><!-->
-            <tr class="mobile-garland-row">
-              <td colspan="2" align="center" valign="top" bgcolor="#FAFAFA" class="mobile-garland-cell" style="background-color: #FAFAFA; padding: 0; margin: 0; line-height: 0; font-size: 0;">
+            <tr class="mobile-garland-row" style="display: none; max-height: 0; overflow: hidden; mso-hide: all;">
+              <td colspan="2" align="center" valign="top" bgcolor="#FAFAFA" class="mobile-garland-cell" style="display: none; max-height: 0; overflow: hidden; mso-hide: all; background-color: #FAFAFA; padding: 0; margin: 0; line-height: 0; font-size: 0;">
                 <img src="${escHtml(assets.topMobile)}" width="600" height="140" alt="Festive evergreen pine branches decorated with pinecones, red berries, silver baubles, and crimson ornaments" class="mobile-garland-img" style="width: 100%; max-width: 600px; height: auto; display: block; border: 0;" />
               </td>
             </tr>
@@ -1062,6 +1031,94 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
   </div>`;
     }
 
+    function buildCardOnlyCopyHtml(data, assets) {
+      const cleanTel = data.urgentPhone.replace(/[^+\d]/g, "");
+      const rawSite = (data.websiteUrl || "https://www.agri-experience.com").trim();
+      const siteHref = /^https?:\/\//i.test(rawSite) ? rawSite : "https://" + rawSite;
+      const datesLine2Row = data.datesLine2
+        ? `
+                    <tr>
+                      <td align="center" style="font-family: 'Segoe UI', Arial, Helvetica, sans-serif; font-size: 21px; line-height: 28px; font-weight: 700; color: #FFFFFF; padding-bottom: ${data.reopenNote ? '10px' : '2px'}; text-align: center;">
+                        ${escHtml(data.datesLine2)}
+                      </td>
+                    </tr>`
+        : "";
+      const reopenRow = data.reopenNote
+        ? `
+                    <tr>
+                      <td align="center" style="border-top: 1px solid rgba(255, 255, 255, 0.28); padding-top: 9px; font-family: 'Segoe UI', Arial, Helvetica, sans-serif; font-size: 13px; line-height: 19px; font-weight: 600; color: #F4FAF0; text-align: center;">
+                        ${escHtml(data.reopenNote)}
+                      </td>
+                    </tr>`
+        : "";
+      return `<table role="presentation" cellpadding="0" cellspacing="0" border="0" width="600" bgcolor="#FAFAFA" style="width: 600px; max-width: 100%; background-color: #FAFAFA; border: 1px solid #D8E2D7; border-radius: 22px; overflow: hidden; border-collapse: separate;">
+  <tr>
+    <td width="200" valign="top" align="left" bgcolor="#FAFAFA" style="width: 200px; min-width: 200px; max-width: 200px; padding: 0; margin: 0; font-size: 0; line-height: 0; background-color: #FAFAFA;">
+      <img src="${escHtml(assets.garlandMain)}" width="200" height="724" alt="Festive evergreen pine garland with pinecones, red berries, glittering silver baubles, and glossy crimson ornaments" style="width: 200px; height: 724px; display: block; border: 0;" />
+    </td>
+    <td width="400" height="724" valign="middle" align="center" bgcolor="#FAFAFA" background="${escHtml(assets.snowyBg)}" style="width: 400px; height: 724px; padding: 28px 22px 24px 20px; background-color: #FAFAFA; background-image: url('${escCssUrl(assets.snowyBg)}'); background-size: cover; background-position: right top; background-repeat: no-repeat; box-sizing: border-box;">
+      <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%">
+        <tr>
+          <td align="center" style="padding: 0 0 20px 0;">
+            <div style="margin: 0; padding: 0; text-align: center;">
+              <span style="font-family: 'Brush Script MT', 'Segoe Script', Georgia, cursive; font-size: 62px; line-height: 66px; font-weight: 400; color: #4C731A; display: block;">${escHtml(data.titleLine1)}</span>
+              <span style="font-family: 'Arial Black', Impact, 'Segoe UI', sans-serif; font-size: 40px; line-height: 44px; font-weight: 900; color: #A62417; letter-spacing: 0.6px; display: inline-block; margin-top: -6px;">${escHtml(data.titleLine2)}</span>
+            </div>
+          </td>
+        </tr>
+        <tr>
+          <td align="center" style="padding: 0 6px 20px 6px;">
+            <p style="margin: 0; font-family: 'Segoe UI', Arial, Helvetica, sans-serif; font-size: 15px; line-height: 23px; font-weight: 400; color: #335415; text-align: center;">
+              ${formatGreetingHtml(data.greeting)}
+            </p>
+          </td>
+        </tr>
+        <tr>
+          <td align="center" style="padding: 0 4px 16px 4px;">
+            <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" bgcolor="#4F6B28" style="width: 100%; background-color: #4F6B28; border: 2px solid #456618; border-radius: 14px; border-collapse: separate;">
+              <tr>
+                <td align="center" style="padding: 18px 18px 16px 18px;">
+                  <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%">
+                    <tr>
+                      <td align="center" style="padding-bottom: 10px; font-family: 'Brush Script MT', 'Segoe Script', Georgia, cursive; font-size: 27px; line-height: 34px; font-weight: 400; color: #FFFFFF; text-align: center;">
+                        ${escHtml(data.closureHeading)}
+                      </td>
+                    </tr>
+                    <tr>
+                      <td align="center" style="font-family: 'Segoe UI', Arial, Helvetica, sans-serif; font-size: 21px; line-height: 28px; font-weight: 700; color: #FFFFFF; padding: ${data.datesLine2 ? '0 0 4px 0' : (data.reopenNote ? '4px 0 10px 0' : '4px 0 6px 0')}; text-align: center;">
+                        ${escHtml(data.datesLine1)}
+                      </td>
+                    </tr>${datesLine2Row}${reopenRow}
+                  </table>
+                </td>
+              </tr>
+            </table>
+          </td>
+        </tr>
+        <tr>
+          <td align="center" style="padding: 0 0 20px 0;">
+            <table role="presentation" cellpadding="0" cellspacing="0" border="0" bgcolor="#FFFFFF" style="background-color: #FFFFFF; border: 1.5px solid #6B7E5E; border-radius: 999px; border-collapse: separate;">
+              <tr>
+                <td align="center" valign="middle" style="padding: 0 10px; text-align: center;">
+                  <a href="mailto:${escHtml(data.urgentEmail)}" style="color: #1B5F7A; display: inline-block; padding: 10px 6px; font-family: 'Segoe UI', Arial, Helvetica, sans-serif; font-size: 12px; line-height: 20px; font-weight: 700; text-decoration: none; white-space: nowrap;">${escHtml(data.urgentEmail)}</a><span style="color: #6B7E5E; font-family: 'Segoe UI', Arial, sans-serif; font-size: 12px; padding: 0 2px;">&bull;</span><a href="tel:${escHtml(cleanTel)}" style="color: #163B24; display: inline-block; padding: 10px 6px; font-family: 'Segoe UI', Arial, Helvetica, sans-serif; font-size: 12px; line-height: 20px; font-weight: 700; text-decoration: none; white-space: nowrap;">${escHtml(data.urgentPhone)}</a>
+                </td>
+              </tr>
+            </table>
+          </td>
+        </tr>
+        <tr>
+          <td align="center" style="padding: 2px 0 0 0;">
+            <a href="${escHtml(siteHref)}" target="_blank" rel="noopener noreferrer" aria-label="Visit Agri Experience Limited website" style="display: inline-block; text-decoration: none; border: 0;">
+              <img src="${escHtml(assets.logo)}" width="157" height="86" alt="Agri Experience Limited — making every season count" style="width: 157px; height: 86px; display: block; margin: 0 auto; border: 0;" />
+            </a>
+          </td>
+        </tr>
+      </table>
+    </td>
+  </tr>
+</table>`;
+    }
+
     function buildFullHtmlDoc(data, assets, disableMotion) {
       const fullTitle = (data.titleLine1 + " " + data.titleLine2).trim();
       return `<!DOCTYPE html>
@@ -1094,7 +1151,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
 ${buildEmailStyles(assets, disableMotion)}
   </style>
 </head>
-<body id="body" width="100%" class="winter-canvas" style="margin: 0; padding: 0; background-color: #EDF2EC; word-spacing: normal;">
+<body id="body" width="100%" style="margin: 0; padding: 0; background-color: #FFFFFF; word-spacing: normal;">
 ${buildEmailBodyInner(data, assets)}
 </body>
 </html>`;
@@ -1183,7 +1240,7 @@ ${buildEmailBodyInner(data, assets)}
     document.getElementById("btn-copy").addEventListener("click", async () => {
       const data = getFields();
       const assets = resolveAssets(data.baseUrl, "copy");
-      const htmlBody = buildEmailBodyInner(data, assets);
+      const htmlBody = buildCardOnlyCopyHtml(data, assets);
       const plain = buildPlainText(data);
 
       try {
