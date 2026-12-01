@@ -1,0 +1,353 @@
+import re
+import struct
+import sys
+from html.parser import HTMLParser
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+
+
+class EmailHTMLChecker(HTMLParser):
+    def __init__(self) -> None:
+        super().__init__()
+        self.scripts = 0
+        self.tables = 0
+        self.presentation_tables = 0
+        self.imgs: list[dict[str, str]] = []
+        self.pictures = 0
+        self.sources: list[dict[str, str]] = []
+        self.tags: set[str] = set()
+        self.has_role_main = False
+
+    def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
+        attr_map = {k.lower(): (v or "") for k, v in attrs}
+        t = tag.lower()
+        self.tags.add(t)
+        if attr_map.get("role") == "main" or t == "main":
+            self.has_role_main = True
+        if t == "script":
+            self.scripts += 1
+        elif t == "table":
+            self.tables += 1
+            if attr_map.get("role") == "presentation":
+                self.presentation_tables += 1
+        elif t == "img":
+            self.imgs.append(attr_map)
+        elif t == "picture":
+            self.pictures += 1
+        elif t == "source":
+            self.sources.append(attr_map)
+
+
+def check_file_non_empty(rel: str) -> Path:
+    p = ROOT / rel
+    assert p.exists(), f"Missing required file: {rel}"
+    assert p.stat().st_size > 0, f"Empty file: {rel}"
+    return p
+
+
+def read_png_dimensions(path: Path) -> tuple[int, int]:
+    data = path.read_bytes()
+    assert data[:8] == b"\x89PNG\r\n\x1a\n", f"Invalid PNG signature: {path.name}"
+    assert data[12:16] == b"IHDR", f"Missing PNG IHDR chunk: {path.name}"
+    width, height = struct.unpack(">II", data[16:24])
+    return width, height
+
+
+def parse_gif_metadata(path: Path) -> dict[str, float | int]:
+    data = path.read_bytes()
+    assert data[:6] in (b"GIF89a", b"GIF87a"), f"Invalid GIF signature: {path.name}"
+    width, height = struct.unpack("<HH", data[6:10])
+
+    ns_idx = data.find(b"NETSCAPE2.0\x03\x01")
+    assert ns_idx != -1, f"GIF missing NETSCAPE2.0 loop extension block: {path.name}"
+    repeat_count = struct.unpack("<H", data[ns_idx + 13 : ns_idx + 15])[0]
+    assert repeat_count > 0, f"GIF must use a finite loop count (> 0), found {repeat_count} (infinite)"
+
+    # Parse Graphic Control Extension blocks (0x21 0xF9 0x04) for frame count & exact duration
+    delays_cs: list[int] = []
+    idx = 0
+    while True:
+        gce = data.find(b"\x21\xf9\x04", idx)
+        if gce == -1 or gce + 7 >= len(data):
+            break
+        if data[gce + 7] == 0x00:
+            delay_cs = struct.unpack("<H", data[gce + 4 : gce + 6])[0]
+            delays_cs.append(max(delay_cs, 2))
+        idx = gce + 3
+
+    assert len(delays_cs) >= 2, f"GIF expected animated frames, found {len(delays_cs)}"
+    single_loop_s = sum(delays_cs) / 100.0
+    total_plays = repeat_count + 1
+    total_duration_s = single_loop_s * total_plays
+    return {
+        "width": width,
+        "height": height,
+        "frames": len(delays_cs),
+        "repeat_count": repeat_count,
+        "total_plays": total_plays,
+        "single_loop_s": single_loop_s,
+        "total_duration_s": total_duration_s,
+    }
+
+
+def _srgb_channel(c: float) -> float:
+    c = c / 255.0
+    return c / 12.92 if c <= 0.04045 else ((c + 0.055) / 1.055) ** 2.4
+
+
+def relative_luminance(rgb: tuple[float, float, float]) -> float:
+    r, g, b = rgb
+    return 0.2126 * _srgb_channel(r) + 0.7152 * _srgb_channel(g) + 0.0722 * _srgb_channel(b)
+
+
+def contrast_ratio(fg: tuple[float, float, float], bg: tuple[float, float, float]) -> float:
+    l1 = relative_luminance(fg)
+    l2 = relative_luminance(bg)
+    lighter, darker = max(l1, l2), min(l1, l2)
+    return (lighter + 0.05) / (darker + 0.05)
+
+
+def blend_rgba(fg: tuple[int, int, int], alpha: float, bg: tuple[int, int, int]) -> tuple[float, float, float]:
+    return (
+        fg[0] * alpha + bg[0] * (1.0 - alpha),
+        fg[1] * alpha + bg[1] * (1.0 - alpha),
+        fg[2] * alpha + bg[2] * (1.0 - alpha),
+    )
+
+
+def hex_to_rgb(code: str) -> tuple[int, int, int]:
+    h = code.lstrip("#")
+    return (int(h[0:2], 16), int(h[2:4], 16), int(h[4:6], 16))
+
+
+def main() -> int:
+    # 1. Verify required files exist and are non-empty
+    required_files = [
+        ".nojekyll",
+        ".gitignore",
+        "index.html",
+        "assets/left-garland-static.png",
+        "assets/left-garland-animated.gif",
+        "assets/top-garland-mobile.png",
+        "assets/snowy-wood-bg.png",
+        "assets/agri-experience-logo.png",
+        "email-template.html",
+        "preview-and-copy.html",
+        "scripts/build_reference_assets.ps1",
+        "scripts/build_helper.py",
+        "README.md",
+    ]
+    for rel in required_files:
+        p = check_file_non_empty(rel) if rel != ".nojekyll" else (ROOT / rel)
+        assert p.exists(), f"Missing required file: {rel}"
+        print(f"OK file: {rel} ({p.stat().st_size:,} bytes)")
+
+    # 2. Verify PNG dimensions
+    expected_pngs = {
+        "assets/left-garland-static.png": (210, 760),
+        "assets/top-garland-mobile.png": (600, 140),
+        "assets/snowy-wood-bg.png": (420, 760),
+        "assets/agri-experience-logo.png": (157, 86),
+    }
+    for rel, expected_dim in expected_pngs.items():
+        actual_dim = read_png_dimensions(ROOT / rel)
+        assert actual_dim == expected_dim, f"{rel} expected {expected_dim}, got {actual_dim}"
+        print(f"OK PNG dimensions: {rel} -> {actual_dim[0]}x{actual_dim[1]}")
+
+    # 3. Verify GIF dimensions, NETSCAPE2.0 finite loop, WCAG SC 2.2.2 <= 5s duration, compact size
+    gif_path = ROOT / "assets" / "left-garland-animated.gif"
+    gif_meta = parse_gif_metadata(gif_path)
+    assert (gif_meta["width"], gif_meta["height"]) == (210, 760), (
+        f"GIF expected 210x760, got {gif_meta['width']}x{gif_meta['height']}"
+    )
+    assert gif_meta["total_duration_s"] <= 5.0, (
+        f"GIF total animation duration {gif_meta['total_duration_s']:.2f}s exceeds 5.0s WCAG SC 2.2.2 limit"
+    )
+    assert gif_path.stat().st_size < 900_000, f"GIF size {gif_path.stat().st_size:,} exceeds 900 KB budget"
+    print(
+        f"OK GIF: {gif_meta['width']}x{gif_meta['height']}, {gif_meta['frames']} frames, "
+        f"repeat={gif_meta['repeat_count']} ({gif_meta['total_plays']} plays = {gif_meta['total_duration_s']:.2f}s <= 5.0s)"
+    )
+
+    # 4. Parse & verify email-template.html
+    email_html = (ROOT / "email-template.html").read_text(encoding="utf-8")
+    parser = EmailHTMLChecker()
+    parser.feed(email_html)
+
+    assert parser.scripts == 0, f"email-template.html must contain 0 <script> tags, found {parser.scripts}"
+    assert parser.tables > 0 and parser.tables == parser.presentation_tables, (
+        f"Every layout table must have role='presentation' ({parser.presentation_tables}/{parser.tables})"
+    )
+    assert parser.has_role_main, "email-template.html missing role='main' landmark"
+    assert {"h1", "h2", "p"}.issubset(parser.tags), (
+        f"Missing semantic h1/h2/p elements in email-template.html (found: {sorted(parser.tags)})"
+    )
+    pages_base = "https://adundo-maseno.github.io/ae-holiday-card-2026/assets"
+    assert parser.pictures >= 1, "Missing <picture> reduced-motion wrapper in email-template.html"
+    assert any(
+        s.get("media") == "(prefers-reduced-motion: reduce)"
+        and s.get("srcset") == f"{pages_base}/left-garland-static.png"
+        for s in parser.sources
+    ), f"Missing <source srcset='{pages_base}/left-garland-static.png' media='(prefers-reduced-motion: reduce)'>"
+
+    assert len(parser.imgs) == 3, f"Expected 3 <img> tags (mobile top, left garland, logo), found {len(parser.imgs)}"
+    expected_srcs = {
+        f"{pages_base}/top-garland-mobile.png",
+        f"{pages_base}/left-garland-animated.gif",
+        f"{pages_base}/agri-experience-logo.png",
+    }
+    found_srcs = {img.get("src", "") for img in parser.imgs}
+    assert found_srcs == expected_srcs, f"Unexpected <img> src set: {found_srcs}"
+    for img in parser.imgs:
+        assert img.get("alt", "").strip(), f"Image missing non-empty alt text: {img}"
+        src = img.get("src", "")
+        local_name = src.rsplit("/", 1)[-1]
+        assert (ROOT / "assets" / local_name).exists(), f"Hosted asset does not exist locally: assets/{local_name}"
+    print(f"OK email HTML structure: 0 scripts, {parser.tables}/{parser.tables} presentation tables, 3 valid HTTPS imgs")
+
+    # Verify index.html uses local relative assets and zero scripts
+    index_html = (ROOT / "index.html").read_text(encoding="utf-8")
+    assert "<script" not in index_html.lower(), "index.html must contain 0 <script> tags"
+    for local_asset in [
+        "assets/top-garland-mobile.png",
+        "assets/left-garland-static.png",
+        "assets/left-garland-animated.gif",
+        "assets/snowy-wood-bg.png",
+        "assets/agri-experience-logo.png",
+    ]:
+        assert local_asset in index_html, f"index.html missing relative asset {local_asset}"
+
+    # Verify email compatibility, VML Outlook bg, glassmorphism, claymorphism & motion craft tokens
+    for token in [
+        "<!--[if mso]>",
+        "<!--[if !mso]><!-->",
+        "<!--[if gte mso 9]>",
+        "<v:rect",
+        "<v:fill",
+        "OfficeDocumentSettings",
+        "@media only screen and (max-width: 620px)",
+        "backdrop-filter",
+        "olive-glass-clay",
+        "clay-contact-pill",
+        "inset 0 3px 6px",
+        "inset 0 -4px 8px",
+        "@keyframes settleIn",
+        "prefers-reduced-motion: reduce",
+        "@media (hover: hover) and (pointer: fine)",
+        "cubic-bezier(0.23, 1, 0.32, 1)",
+        "rotate(-4.5deg)",
+        "tabular-nums",
+        f"{pages_base}/snowy-wood-bg.png",
+        "View this card in your browser",
+    ]:
+        assert token in email_html, f"Missing required CSS/email token in email-template.html: {token!r}"
+
+    # Anti-AI-slop & forbidden pattern checks
+    for forbidden in [
+        "transition: all",
+        "will-change: all",
+        "scale(0)",
+    ]:
+        assert forbidden not in email_html, f"Forbidden anti-pattern found in email-template.html: {forbidden!r}"
+
+    # Required Agri Experience Limited copy & dates
+    for phrase in [
+        "Happy",
+        "HOLIDAYS",
+        "Agri Experience Limited",
+        "thank you for the trust, candor, and care",
+        "making the coming year&#39;s seasons count together",
+        "Our offices will be closed:",
+        "Dec 21, 2026 &ndash; Jan 6, 2027",
+        "info@agri-experience.com",
+        "+254 (20) 2626888",
+        "tel:+254202626888",
+        'href="https://www.agri-experience.com"',
+    ]:
+        assert phrase in email_html, f"Missing required copy in email-template.html: {phrase!r}"
+
+    # 5. Programmatic WCAG 2.2 AA contrast verification
+    card_bg = hex_to_rgb("#FAFAFA")
+    olive_composited = blend_rgba(hex_to_rgb("#4F6B28"), 0.92, card_bg)
+    contrast_checks = [
+        ("Happy script (#4C731A on #FAFAFA)", hex_to_rgb("#4C731A"), card_bg, 4.5),
+        ("HOLIDAYS display (#A62417 on #FAFAFA)", hex_to_rgb("#A62417"), card_bg, 4.5),
+        ("Greeting body (#335415 on #FAFAFA)", hex_to_rgb("#335415"), card_bg, 7.0),
+        ("Closure heading/dates (#FFFFFF on olive glass)", hex_to_rgb("#FFFFFF"), olive_composited, 4.5),
+        ("Closure reopen note (#F4FAF0 on olive glass)", hex_to_rgb("#F4FAF0"), olive_composited, 4.5),
+        ("Contact pill email (#1B5F7A on #FFFFFF)", hex_to_rgb("#1B5F7A"), hex_to_rgb("#FFFFFF"), 4.5),
+        ("Contact pill phone (#163B24 on #FFFFFF)", hex_to_rgb("#163B24"), hex_to_rgb("#FFFFFF"), 7.0),
+        ("Contact pill border (#6B7E5E on #FAFAFA UI 3:1)", hex_to_rgb("#6B7E5E"), card_bg, 3.0),
+    ]
+    for label, fg, bg, minimum in contrast_checks:
+        ratio = contrast_ratio(fg, bg)
+        assert ratio >= minimum, f"Contrast failed for {label}: {ratio:.2f}:1 < {minimum}:1"
+        print(f"OK contrast: {label} = {ratio:.2f}:1 (>= {minimum}:1)")
+
+    # 6. Verify preview-and-copy.html embedded assets & interactive controls
+    helper_html = (ROOT / "preview-and-copy.html").read_text(encoding="utf-8")
+    assert "transition: all" not in helper_html, "Forbidden 'transition: all' in preview-and-copy.html"
+    assert "scale(0)" not in helper_html, "Forbidden 'scale(0)' in preview-and-copy.html"
+    assert not re.search(r"__[A-Z0-9_]+_B64__", helper_html), "Unreplaced base64 placeholder in preview-and-copy.html"
+
+    for b64_const in [
+        "LEFT_GARLAND_GIF_B64",
+        "LEFT_GARLAND_STATIC_B64",
+        "TOP_GARLAND_MOBILE_B64",
+        "SNOWY_WOOD_BG_B64",
+        "LOGO_B64",
+    ]:
+        m = re.search(rf'const {b64_const} = "([A-Za-z0-9+/=]+)";', helper_html)
+        assert m and len(m.group(1)) > 1000, f"Missing or empty embedded asset {b64_const} in preview-and-copy.html"
+
+    for token in [
+        "skip-link",
+        'aria-label="Email Card Editor"',
+        'aria-label="Live Email Preview"',
+        "f-title-line1",
+        "f-title-line2",
+        "f-greeting",
+        "f-closure-heading",
+        "f-dates-line1",
+        "f-dates-line2",
+        "f-reopen-note",
+        "f-urgent-email",
+        "f-urgent-phone",
+        "f-website-url",
+        "f-base-url",
+        "+254 (20) 2626888",
+        "Dec 21, 2026 – Jan 6, 2027",
+        "https://www.agri-experience.com",
+        "https://adundo-maseno.github.io/ae-holiday-card-2026/assets",
+        "View this card in your browser",
+        "btn-copy",
+        "btn-eml",
+        "btn-html",
+        "btn-pause",
+        "btn-replay",
+        "view-desktop",
+        "view-mobile",
+        "aria-pressed",
+        "X-Unsent: 1",
+        "cid:left-garland-animated",
+        "cid:left-garland-static",
+        "cid:top-garland-mobile",
+        "cid:snowy-wood-bg",
+        "cid:ae-logo",
+    ]:
+        assert token in helper_html, f"Missing expected feature in preview-and-copy.html: {token!r}"
+    assert "Reopening: Thu, Jan 7, 2027" not in email_html, "Unexpected reopening line in email-template.html"
+    assert "Reopening: Thu, Jan 7, 2027" not in helper_html, "Unexpected default reopening line in preview-and-copy.html"
+    print("OK preview-and-copy.html: all 5 embedded assets & interactive/WCAG controls verified")
+
+    print("ALL CHECKS PASSED")
+    return 0
+
+
+if __name__ == "__main__":
+    try:
+        raise SystemExit(main())
+    except AssertionError as exc:
+        print(f"CHECK FAILED: {exc}", file=sys.stderr)
+        raise SystemExit(1)

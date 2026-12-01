@@ -1,0 +1,7 @@
+.playwright-mcp/
+design/
+assets/festive-greenery-banner.png
+assets/festive-nature-banner.png
+assets/festive-nature-banner.gif
+__pycache__/
+*.pyc
