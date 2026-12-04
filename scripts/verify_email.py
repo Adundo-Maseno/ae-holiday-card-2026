@@ -243,6 +243,10 @@ def main() -> int:
     ]:
         assert token in email_html, f"Missing required CSS/email token in email-template.html: {token!r}"
     assert "View this card in your browser" not in email_html, "Unexpected outer browser bar in email-template.html"
+    for portrait_token in ['width="520"', 'width="210" height="760"', 'width="310" height="760"']:
+        assert portrait_token in email_html, f"Missing portrait geometry in email-template.html: {portrait_token}"
+        assert portrait_token in index_html, f"Missing portrait geometry in index.html: {portrait_token}"
+    assert 'width="600" bgcolor' not in email_html, "Legacy 600px card shell still in email-template.html"
     assert "#EDF2EC" not in email_html, "Unexpected outer #EDF2EC canvas wrapper in email-template.html"
 
     # Anti-AI-slop & forbidden pattern checks
