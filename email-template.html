@@ -68,7 +68,7 @@
       line-height: inherit !important;
     }
 
-    /* Main 600x520 Standalone Email-Body Landscape Holiday Card */
+    /* Main 600x420 Compact Landscape Holiday Card */
     .glass-card {
       background-color: #FAFAFA;
       -webkit-backdrop-filter: blur(16px) saturate(125%);
@@ -81,7 +81,7 @@
       overflow: hidden;
     }
 
-    /* Left Desktop Evergreen Garland Column (144x520 preserves 210:760 aspect ratio) */
+    /* Left Desktop Evergreen Garland Column (116x420 preserves 210:760 aspect ratio) */
     .desktop-garland-col {
       background-color: #FAFAFA;
       background-image: url('https://adundo-maseno.github.io/ae-holiday-card-2026/assets/left-garland-static.png');
@@ -90,8 +90,8 @@
       background-repeat: no-repeat;
     }
     .garland-img {
-      width: 144px;
-      height: 520px;
+      width: 116px;
+      height: 420px;
       display: block;
       object-fit: cover;
       object-position: left center;
@@ -118,27 +118,29 @@
       mso-hide: all;
     }
 
-    /* Expressive Live HTML Display Typography */
+    /* Single-Baseline Expressive Display Header */
     .happy-script {
       font-family: 'Satisfy', 'Brush Script MT', 'Segoe Script', Georgia, cursive;
-      font-size: 38px;
-      line-height: 40px;
+      font-size: 34px;
+      line-height: 38px;
       font-weight: 400;
       color: #4C731A;
-      letter-spacing: 0.5px;
-      display: block;
+      letter-spacing: 0.4px;
+      display: inline-block;
+      vertical-align: baseline;
+      margin-right: 6px;
     }
     .holidays-display {
       font-family: 'Montserrat', 'Arial Black', Impact, 'Segoe UI', sans-serif;
-      font-size: 24px;
-      line-height: 27px;
+      font-size: 23px;
+      line-height: 28px;
       font-weight: 900;
       color: #A62417;
       letter-spacing: 0.5px;
       display: inline-block;
-      margin-top: -4px;
-      -webkit-transform: rotate(-4.5deg);
-      transform: rotate(-4.5deg);
+      vertical-align: baseline;
+      -webkit-transform: rotate(-3.5deg);
+      transform: rotate(-3.5deg);
       transform-origin: center center;
       text-shadow: 0 2px 6px rgba(166, 36, 23, 0.12);
     }
@@ -198,9 +200,9 @@
       display: inline-block;
       box-sizing: border-box;
       min-height: 44px;
-      padding: 12px 10px;
+      padding: 12px 8px;
       font-family: 'Plus Jakarta Sans', 'Segoe UI', Arial, Helvetica, sans-serif;
-      font-size: 11.5px;
+      font-size: 10.5px;
       line-height: 20px;
       font-weight: 700;
       text-decoration: none;
@@ -309,7 +311,7 @@
       }
     }
 
-    /* Mobile Responsive Layout: Top Evergreen Banner + Stacked Content */
+    /* Mobile Responsive Layout: Top Evergreen Banner + Stacked Split Columns */
     @media only screen and (max-width: 580px) {
       .outer-pad {
         padding: 10px 8px 16px 8px !important;
@@ -348,32 +350,33 @@
         width: 100% !important;
         max-width: 100% !important;
         height: auto !important;
-        padding: 16px 18px 24px 18px !important;
+        padding: 16px 18px 22px 18px !important;
         box-sizing: border-box !important;
       }
+      .split-col {
+        display: block !important;
+        width: 100% !important;
+        padding: 0 0 12px 0 !important;
+        text-align: center !important;
+      }
+      .split-col:last-child {
+        padding-bottom: 0 !important;
+      }
       .happy-script {
-        font-size: 52px !important;
-        line-height: 54px !important;
+        font-size: 38px !important;
+        line-height: 42px !important;
       }
       .holidays-display {
-        font-size: 32px !important;
-        line-height: 36px !important;
+        font-size: 25px !important;
+        line-height: 30px !important;
       }
       .greeting-lead {
-        font-size: 14.5px !important;
-        line-height: 21px !important;
+        font-size: 13.5px !important;
+        line-height: 19px !important;
       }
       .greeting-copy {
-        font-size: 13.5px !important;
-        line-height: 20px !important;
-      }
-      .closure-heading {
-        font-size: 22px !important;
-        line-height: 28px !important;
-      }
-      .closure-date {
-        font-size: 17px !important;
-        line-height: 23px !important;
+        font-size: 12.5px !important;
+        line-height: 18px !important;
       }
       .clay-contact-pill {
         width: 100% !important;
@@ -394,6 +397,7 @@
       .pill-link {
         display: block !important;
         width: 100% !important;
+        font-size: 12px !important;
         text-align: center !important;
         padding: 12px 14px !important;
       }
@@ -408,7 +412,7 @@
     &zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;
   </div>
 
-  <!-- Standalone Landscape Card Container -->
+  <!-- Standalone Compact 600x420 Landscape Card Container -->
   <div role="main">
     <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" style="width: 100%; background-color: #FFFFFF; margin: 0; padding: 0;">
       <tr>
@@ -419,7 +423,7 @@
           <td align="center" valign="top" width="600">
           <![endif]-->
 
-          <!-- Main 600x520 Email-Body Landscape Holiday Card -->
+          <!-- Main 600x420 Compact Landscape Holiday Card -->
           <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="600" bgcolor="#FAFAFA" class="email-container glass-card anim-card" style="width: 100%; max-width: 600px; margin: 0 auto; background-color: #FAFAFA; border: 1px solid #D8E2D7; border-radius: 22px; overflow: hidden; box-shadow: 0 18px 40px rgba(34, 62, 24, 0.12);">
 
             <!--[if !mso]><!-->
@@ -431,101 +435,106 @@
             </tr>
             <!--<![endif]-->
 
-            <!-- Main Desktop Landscape Split: 144x520 Evergreen Garland + 456x520 Snowy Wood Editorial Content -->
+            <!-- Main Desktop Landscape Split: 116x420 Evergreen Garland + 484x420 Snowy Wood Editorial Content -->
             <tr>
-              <!-- LEFT COLUMN (144px): Lush Evergreen Pine & Ornament Garland -->
-              <td width="144" valign="top" align="left" bgcolor="#FAFAFA" class="desktop-garland-col" style="width: 144px; min-width: 144px; max-width: 144px; padding: 0; margin: 0; font-size: 0; line-height: 0; background-color: #FAFAFA;">
+              <!-- LEFT COLUMN (116px): Lush Evergreen Pine & Ornament Garland -->
+              <td width="116" valign="top" align="left" bgcolor="#FAFAFA" class="desktop-garland-col" style="width: 116px; min-width: 116px; max-width: 116px; padding: 0; margin: 0; font-size: 0; line-height: 0; background-color: #FAFAFA;">
                 <picture>
                   <source srcset="https://adundo-maseno.github.io/ae-holiday-card-2026/assets/left-garland-static.png" media="(prefers-reduced-motion: reduce)" />
-                  <img src="https://adundo-maseno.github.io/ae-holiday-card-2026/assets/left-garland-animated.gif" width="144" height="520" alt="Festive evergreen pine garland with pinecones, red berries, glittering silver baubles, and glossy crimson ornaments" class="garland-img" style="width: 144px; height: 520px; display: block; border: 0; color: #335415; font-family: 'Segoe UI', Arial, sans-serif; font-size: 13px; line-height: 18px;" />
+                  <img src="https://adundo-maseno.github.io/ae-holiday-card-2026/assets/left-garland-animated.gif" width="116" height="420" alt="Festive evergreen pine garland with pinecones, red berries, glittering silver baubles, and glossy crimson ornaments" class="garland-img" style="width: 116px; height: 420px; display: block; border: 0; color: #335415; font-family: 'Segoe UI', Arial, sans-serif; font-size: 13px; line-height: 18px;" />
                 </picture>
               </td>
 
-              <!-- RIGHT COLUMN (456px): Snowy Wood & Snowflake Watermark Editorial Composition -->
-              <td width="456" height="520" valign="middle" align="center" bgcolor="#FAFAFA" background="https://adundo-maseno.github.io/ae-holiday-card-2026/assets/snowy-wood-bg.png" class="snowy-content-col" style="width: 456px; height: 520px; padding: 14px 20px 12px 18px; background-color: #FAFAFA; background-image: url('https://adundo-maseno.github.io/ae-holiday-card-2026/assets/snowy-wood-bg.png'); background-size: cover; background-position: right top; background-repeat: no-repeat; box-sizing: border-box;">
+              <!-- RIGHT COLUMN (484px): Snowy Wood & Snowflake Watermark Reorganized Compact Layout -->
+              <td width="484" height="420" valign="middle" align="center" bgcolor="#FAFAFA" background="https://adundo-maseno.github.io/ae-holiday-card-2026/assets/snowy-wood-bg.png" class="snowy-content-col" style="width: 484px; height: 420px; padding: 14px 18px 14px 16px; background-color: #FAFAFA; background-image: url('https://adundo-maseno.github.io/ae-holiday-card-2026/assets/snowy-wood-bg.png'); background-size: cover; background-position: right top; background-repeat: no-repeat; box-sizing: border-box;">
                 <!--[if gte mso 9]>
-                <v:rect xmlns:v="urn:schemas-microsoft-com:vml" fill="true" stroke="false" style="width:456px;height:520px;">
+                <v:rect xmlns:v="urn:schemas-microsoft-com:vml" fill="true" stroke="false" style="width:484px;height:420px;">
                   <v:fill type="frame" src="https://adundo-maseno.github.io/ae-holiday-card-2026/assets/snowy-wood-bg.png" color="#FAFAFA" />
-                  <v:textbox style="mso-fit-shape-to-text:true" inset="14px,20px,12px,18px">
+                  <v:textbox style="mso-fit-shape-to-text:true" inset="14px,18px,14px,16px">
                 <![endif]-->
                 <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%">
 
-                  <!-- 1. Expressive Live HTML Display Title: Olive Script "Happy" + Tilted Crimson "HOLIDAYS" -->
+                  <!-- 1. Single-Baseline Display Title: Olive Script "Happy" + Tilted Crimson "HOLIDAYS" -->
                   <tr>
-                    <td align="center" class="anim-title" style="padding: 0 0 6px 0;">
+                    <td align="center" class="anim-title" style="padding: 0 0 8px 0;">
                       <h1 style="margin: 0; padding: 0; text-align: center; font-weight: normal;">
                         <!-- EDIT: Display Title Line 1 -->
-                        <span class="happy-script" style="font-family: 'Satisfy', 'Brush Script MT', 'Segoe Script', Georgia, cursive; font-size: 38px; line-height: 40px; font-weight: 400; color: #4C731A; display: block;">Happy</span>
+                        <span class="happy-script" style="font-family: 'Satisfy', 'Brush Script MT', 'Segoe Script', Georgia, cursive; font-size: 34px; line-height: 38px; font-weight: 400; color: #4C731A; display: inline-block; vertical-align: baseline; margin-right: 6px;">Happy</span>
                         <!-- EDIT: Display Title Line 2 -->
-                        <span class="holidays-display" style="font-family: 'Montserrat', 'Arial Black', Impact, 'Segoe UI', sans-serif; font-size: 24px; line-height: 27px; font-weight: 900; color: #A62417; letter-spacing: 0.5px; display: inline-block; margin-top: -4px;">HOLIDAYS</span>
+                        <span class="holidays-display" style="font-family: 'Montserrat', 'Arial Black', Impact, 'Segoe UI', sans-serif; font-size: 23px; line-height: 28px; font-weight: 900; color: #A62417; letter-spacing: 0.5px; display: inline-block; vertical-align: baseline;">HOLIDAYS</span>
                       </h1>
                     </td>
                   </tr>
 
                   <!-- 2. Approved Warm Christmas Greeting Letter -->
                   <tr>
-                    <td align="center" class="anim-message" style="padding: 0 2px 0 2px;">
+                    <td align="center" class="anim-message" style="padding: 0;">
                       <!-- EDIT: Greeting Lead & Paragraphs -->
-                      <p class="greeting-lead" style="margin: 0 0 6px 0; font-family: 'Plus Jakarta Sans', 'Segoe UI', Arial, Helvetica, sans-serif; font-size: 13px; line-height: 18px; font-weight: 700; color: #27430E; text-align: center;">
+                      <p class="greeting-lead" style="margin: 0 0 5px 0; font-family: 'Plus Jakarta Sans', 'Segoe UI', Arial, Helvetica, sans-serif; font-size: 12.5px; line-height: 17px; font-weight: 700; color: #27430E; text-align: center;">
                         Warm Christmas Greetings from Agri Experience Limited!
                       </p>
-                      <p class="greeting-copy" style="margin: 0 0 6px 0; font-family: 'Plus Jakarta Sans', 'Segoe UI', Arial, Helvetica, sans-serif; font-size: 11.5px; line-height: 16.5px; font-weight: 400; color: #335415; text-align: center;">
+                      <p class="greeting-copy" style="margin: 0 0 5px 0; font-family: 'Plus Jakarta Sans', 'Segoe UI', Arial, Helvetica, sans-serif; font-size: 11.5px; line-height: 16px; font-weight: 400; color: #335415; text-align: center;">
                         As the year comes to a close, we want to thank you sincerely for your trust, friendship, and partnership. We truly value the journey we have shared and the relationships we continue to build.
                       </p>
-                      <p class="greeting-copy" style="margin: 0 0 6px 0; font-family: 'Plus Jakarta Sans', 'Segoe UI', Arial, Helvetica, sans-serif; font-size: 11.5px; line-height: 16.5px; font-weight: 400; color: #335415; text-align: center;">
+                      <p class="greeting-copy" style="margin: 0 0 5px 0; font-family: 'Plus Jakarta Sans', 'Segoe UI', Arial, Helvetica, sans-serif; font-size: 11.5px; line-height: 16px; font-weight: 400; color: #335415; text-align: center;">
                         May this festive season bring you and your loved ones joy, peace, laughter, and precious moments together. We wish you a wonderful Christmas and a New Year filled with happiness, good health, and new opportunities.
                       </p>
-                      <p class="greeting-copy" style="margin: 0 0 7px 0; font-family: 'Plus Jakarta Sans', 'Segoe UI', Arial, Helvetica, sans-serif; font-size: 11.5px; line-height: 16.5px; font-weight: 400; color: #335415; text-align: center;">
+                      <p class="greeting-copy" style="margin: 0 0 10px 0; font-family: 'Plus Jakarta Sans', 'Segoe UI', Arial, Helvetica, sans-serif; font-size: 11.5px; line-height: 16px; font-weight: 400; color: #335415; text-align: center;">
                         We look forward to another year of growing together and making every season count!
                       </p>
                     </td>
                   </tr>
 
-                  <!-- 3. Centered Managing Director Signature Block -->
+                  <!-- 3. Side-by-Side Middle Row: Signature (Left) + Olive Glass-Clay Closure Box (Right) -->
                   <tr>
-                    <td align="center" class="anim-signature" style="padding: 0 0 8px 0;">
+                    <td align="center" style="padding: 0 0 10px 0;">
                       <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%">
                         <tr>
-                          <td align="center" style="font-family: 'Plus Jakarta Sans', 'Segoe UI', Arial, Helvetica, sans-serif; font-size: 11.5px; line-height: 15px; font-style: italic; font-weight: 400; color: #4C731A; text-align: center;">
-                            <!-- EDIT: Sign-off -->
-                            With warmest wishes,
-                          </td>
-                        </tr>
-                        <tr>
-                          <td align="center" style="padding-top: 1px; font-family: 'Plus Jakarta Sans', 'Segoe UI', Arial, Helvetica, sans-serif; font-size: 13.5px; line-height: 17px; font-weight: 700; color: #163B24; text-align: center;">
-                            <!-- EDIT: Sender Name -->
-                            Mulemia Maina
-                          </td>
-                        </tr>
-                        <tr>
-                          <td align="center" style="font-family: 'Plus Jakarta Sans', 'Segoe UI', Arial, Helvetica, sans-serif; font-size: 11px; line-height: 15px; font-weight: 600; color: #3D5243; text-align: center;">
-                            <!-- EDIT: Sender Role -->
-                            Managing Director
-                          </td>
-                        </tr>
-                      </table>
-                    </td>
-                  </tr>
-
-                  <!-- 4. Olive Frosted-Glass + Sculpted Claymorphism Closure Box -->
-                  <tr>
-                    <td align="center" class="anim-closure" style="padding: 0 0 8px 0;">
-                      <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" bgcolor="#4F6B28" class="olive-glass-clay" style="width: 100%; max-width: 360px; margin: 0 auto; background-color: #4F6B28; border: 2px solid #456618; border-radius: 14px; border-collapse: separate;">
-                        <tr>
-                          <td align="center" style="padding: 8px 14px 8px 14px;">
+                          <!-- Left: Centered Managing Director Signature -->
+                          <td width="162" valign="middle" align="center" class="split-col anim-signature" style="width: 162px; padding-right: 12px; text-align: center;">
                             <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%">
                               <tr>
-                                <td align="center" style="padding-bottom: 3px;">
-                                  <!-- EDIT: Closure Box Heading -->
-                                  <h2 class="closure-heading" style="margin: 0; font-family: 'Satisfy', 'Brush Script MT', 'Segoe Script', Georgia, cursive; font-size: 19px; line-height: 23px; font-weight: 400; color: #FFFFFF; text-align: center;">
-                                    Our offices will be closed:
-                                  </h2>
+                                <td align="center" style="font-family: 'Plus Jakarta Sans', 'Segoe UI', Arial, Helvetica, sans-serif; font-size: 11px; line-height: 15px; font-style: italic; font-weight: 400; color: #4C731A; text-align: center;">
+                                  <!-- EDIT: Sign-off -->
+                                  With warmest wishes,
                                 </td>
                               </tr>
                               <tr>
-                                <td align="center" class="closure-date tabular-date" style="font-family: 'Plus Jakarta Sans', 'Segoe UI', Arial, Helvetica, sans-serif; font-size: 14.5px; line-height: 19px; font-weight: 700; color: #FFFFFF; padding: 0; text-align: center;">
-                                  <!-- EDIT: Closure Timeframe -->
-                                  Dec 21, 2026 &ndash; Jan 6, 2027
+                                <td align="center" style="padding-top: 2px; font-family: 'Plus Jakarta Sans', 'Segoe UI', Arial, Helvetica, sans-serif; font-size: 13.5px; line-height: 17px; font-weight: 700; color: #163B24; text-align: center;">
+                                  <!-- EDIT: Sender Name -->
+                                  Mulemia Maina
+                                </td>
+                              </tr>
+                              <tr>
+                                <td align="center" style="font-family: 'Plus Jakarta Sans', 'Segoe UI', Arial, Helvetica, sans-serif; font-size: 11px; line-height: 15px; font-weight: 600; color: #3D5243; text-align: center;">
+                                  <!-- EDIT: Sender Role -->
+                                  Managing Director
+                                </td>
+                              </tr>
+                            </table>
+                          </td>
+
+                          <!-- Right: Olive Frosted-Glass + Sculpted Claymorphism Closure Box -->
+                          <td width="276" valign="middle" align="center" class="split-col anim-closure" style="width: 276px; text-align: center;">
+                            <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" bgcolor="#4F6B28" class="olive-glass-clay" style="width: 100%; background-color: #4F6B28; border: 2px solid #456618; border-radius: 14px; border-collapse: separate;">
+                              <tr>
+                                <td align="center" style="padding: 9px 12px 9px 12px;">
+                                  <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%">
+                                    <tr>
+                                      <td align="center" style="padding-bottom: 3px;">
+                                        <!-- EDIT: Closure Box Heading -->
+                                        <h2 class="closure-heading" style="margin: 0; font-family: 'Satisfy', 'Brush Script MT', 'Segoe Script', Georgia, cursive; font-size: 19px; line-height: 23px; font-weight: 400; color: #FFFFFF; text-align: center;">
+                                          Our offices will be closed:
+                                        </h2>
+                                      </td>
+                                    </tr>
+                                    <tr>
+                                      <td align="center" class="closure-date tabular-date" style="font-family: 'Plus Jakarta Sans', 'Segoe UI', Arial, Helvetica, sans-serif; font-size: 14.5px; line-height: 19px; font-weight: 700; color: #FFFFFF; padding: 0; text-align: center;">
+                                        <!-- EDIT: Closure Timeframe -->
+                                        Dec 21, 2026 &ndash; Jan 6, 2027
+                                      </td>
+                                    </tr>
+                                  </table>
                                 </td>
                               </tr>
                             </table>
@@ -535,33 +544,38 @@
                     </td>
                   </tr>
 
-                  <!-- 5. Tactile Sculpted Claymorphic On-Call Contact Pill (44px touch targets) -->
+                  <!-- 4. Side-by-Side Footer Row: Clay Contact Pill (Left) + Clickable Logo (Right) -->
                   <tr>
-                    <td align="center" class="anim-contact" style="padding: 0 0 8px 0;">
-                      <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" bgcolor="#FFFFFF" class="clay-contact-pill" style="width: 100%; max-width: 360px; margin: 0 auto; background-color: #FFFFFF; border: 1.5px solid #6B7E5E; border-radius: 999px; border-collapse: separate;">
+                    <td align="center" style="padding: 0;">
+                      <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%">
                         <tr>
-                          <td align="center" valign="middle" class="pill-cell" style="padding: 0 4px 0 8px; text-align: center;">
-                            <!-- EDIT: Urgent Contact Email -->
-                            <a href="mailto:info@agri-experience.com" class="pill-link" style="color: #1B5F7A; display: inline-block; box-sizing: border-box; min-height: 44px; padding: 12px 10px; font-family: 'Plus Jakarta Sans', 'Segoe UI', Arial, Helvetica, sans-serif; font-size: 11.5px; line-height: 20px; font-weight: 700; text-decoration: none; text-align: center; white-space: nowrap;">info@agri-experience.com</a>
+                          <!-- Left: Tactile Sculpted Claymorphic On-Call Contact Pill (44px touch targets) -->
+                          <td width="334" valign="middle" align="left" class="split-col anim-contact" style="width: 334px; padding-right: 10px; text-align: left;">
+                            <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" bgcolor="#FFFFFF" class="clay-contact-pill" style="width: 100%; max-width: 324px; background-color: #FFFFFF; border: 1.5px solid #6B7E5E; border-radius: 999px; border-collapse: separate;">
+                              <tr>
+                                <td align="center" valign="middle" class="pill-cell" style="padding: 0 2px 0 6px; text-align: center;">
+                                  <!-- EDIT: Urgent Contact Email -->
+                                  <a href="mailto:info@agri-experience.com" class="pill-link" style="color: #1B5F7A; display: inline-block; box-sizing: border-box; min-height: 44px; padding: 12px 8px; font-family: 'Plus Jakarta Sans', 'Segoe UI', Arial, Helvetica, sans-serif; font-size: 10.5px; line-height: 20px; font-weight: 700; text-decoration: none; text-align: center; white-space: nowrap;">info@agri-experience.com</a>
+                                </td>
+                                <td align="center" valign="middle" class="pill-sep" style="width: 1px; padding: 10px 0;">
+                                  <div style="width: 1px; height: 20px; background-color: rgba(107, 126, 94, 0.28); font-size: 0; line-height: 0;">&nbsp;</div>
+                                </td>
+                                <td align="center" valign="middle" class="pill-cell" style="padding: 0 6px 0 2px; text-align: center;">
+                                  <!-- EDIT: Urgent Contact Phone -->
+                                  <a href="tel:+254202626888" class="pill-link" style="color: #163B24; display: inline-block; box-sizing: border-box; min-height: 44px; padding: 12px 8px; font-family: 'Plus Jakarta Sans', 'Segoe UI', Arial, Helvetica, sans-serif; font-size: 10.5px; line-height: 20px; font-weight: 700; text-decoration: none; text-align: center; white-space: nowrap;">+254 (20) 2626888</a>
+                                </td>
+                              </tr>
+                            </table>
                           </td>
-                          <td align="center" valign="middle" class="pill-sep" style="width: 1px; padding: 10px 0;">
-                            <div style="width: 1px; height: 20px; background-color: rgba(107, 126, 94, 0.28); font-size: 0; line-height: 0;">&nbsp;</div>
-                          </td>
-                          <td align="center" valign="middle" class="pill-cell" style="padding: 0 8px 0 4px; text-align: center;">
-                            <!-- EDIT: Urgent Contact Phone -->
-                            <a href="tel:+254202626888" class="pill-link" style="color: #163B24; display: inline-block; box-sizing: border-box; min-height: 44px; padding: 12px 10px; font-family: 'Plus Jakarta Sans', 'Segoe UI', Arial, Helvetica, sans-serif; font-size: 11.5px; line-height: 20px; font-weight: 700; text-decoration: none; text-align: center; white-space: nowrap;">+254 (20) 2626888</a>
+
+                          <!-- Right: Official Agri Experience Limited Transparent Brand Logo (Clickable -> www.agri-experience.com) -->
+                          <td width="116" valign="middle" align="right" class="split-col anim-logo" style="width: 116px; text-align: right;">
+                            <a href="https://www.agri-experience.com" target="_blank" rel="noopener noreferrer" aria-label="Visit Agri Experience Limited website" class="logo-link" style="display: inline-block; text-decoration: none; border: 0;">
+                              <img src="https://adundo-maseno.github.io/ae-holiday-card-2026/assets/agri-experience-logo.png" width="104" height="57" alt="Agri Experience Limited — making every season count" class="brand-logo" style="width: 104px; height: 57px; display: block; margin: 0 auto; border: 0; color: #24662D; font-family: Georgia, 'Times New Roman', serif; font-size: 13px; font-weight: bold;" />
+                            </a>
                           </td>
                         </tr>
                       </table>
-                    </td>
-                  </tr>
-
-                  <!-- 6. Official Agri Experience Limited Transparent Brand Logo (Clickable -> www.agri-experience.com) -->
-                  <tr>
-                    <td align="center" class="anim-logo" style="padding: 0;">
-                      <a href="https://www.agri-experience.com" target="_blank" rel="noopener noreferrer" aria-label="Visit Agri Experience Limited website" class="logo-link" style="display: inline-block; text-decoration: none; border: 0;">
-                        <img src="https://adundo-maseno.github.io/ae-holiday-card-2026/assets/agri-experience-logo.png" width="115" height="63" alt="Agri Experience Limited — making every season count" class="brand-logo" style="width: 115px; height: 63px; display: block; margin: 0 auto; border: 0; color: #24662D; font-family: Georgia, 'Times New Roman', serif; font-size: 14px; font-weight: bold;" />
-                      </a>
                     </td>
                   </tr>
 
@@ -574,7 +588,7 @@
             </tr>
 
           </table>
-          <!-- /Main 600x520 Email-Body Landscape Holiday Card -->
+          <!-- /Main 600x420 Compact Landscape Holiday Card -->
 
           <!--[if mso]>
           </td>

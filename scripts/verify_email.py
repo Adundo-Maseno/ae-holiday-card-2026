@@ -236,14 +236,14 @@ def main() -> int:
         "prefers-reduced-motion: reduce",
         "@media (hover: hover) and (pointer: fine)",
         "cubic-bezier(0.23, 1, 0.32, 1)",
-        "rotate(-4.5deg)",
+        "rotate(-3.5deg)",
         "tabular-nums",
         f"{pages_base}/snowy-wood-bg.png",
         "display: none; max-height: 0; overflow: hidden; mso-hide: all;",
     ]:
         assert token in email_html, f"Missing required CSS/email token in email-template.html: {token!r}"
     assert "View this card in your browser" not in email_html, "Unexpected outer browser bar in email-template.html"
-    for landscape_token in ['width="600"', 'width="144" height="520"', 'width="456" height="520"']:
+    for landscape_token in ['width="600"', 'width="116" height="420"', 'width="484" height="420"']:
         assert landscape_token in email_html, f"Missing email-body landscape geometry in email-template.html: {landscape_token}"
         assert landscape_token in index_html, f"Missing email-body landscape geometry in index.html: {landscape_token}"
     assert 'width="800" bgcolor' not in email_html, "Legacy 800px card shell still in email-template.html"
