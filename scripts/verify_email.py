@@ -243,7 +243,7 @@ def main() -> int:
     ]:
         assert token in email_html, f"Missing required CSS/email token in email-template.html: {token!r}"
     assert "View this card in your browser" not in email_html, "Unexpected outer browser bar in email-template.html"
-    for landscape_token in ['width="600"', 'width="116" height="420"', 'width="484" height="420"']:
+    for landscape_token in ['width="600"', 'width="105" height="380"', 'width="495" height="380"']:
         assert landscape_token in email_html, f"Missing email-body landscape geometry in email-template.html: {landscape_token}"
         assert landscape_token in index_html, f"Missing email-body landscape geometry in index.html: {landscape_token}"
     assert 'width="800" bgcolor' not in email_html, "Legacy 800px card shell still in email-template.html"
