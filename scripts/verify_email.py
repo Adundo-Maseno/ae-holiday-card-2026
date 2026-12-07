@@ -180,8 +180,8 @@ def main() -> int:
         f"Every layout table must have role='presentation' ({parser.presentation_tables}/{parser.tables})"
     )
     assert parser.has_role_main, "email-template.html missing role='main' landmark"
-    assert {"h1", "h2", "p"}.issubset(parser.tags), (
-        f"Missing semantic h1/h2/p elements in email-template.html (found: {sorted(parser.tags)})"
+    assert {"h1", "p"}.issubset(parser.tags), (
+        f"Missing semantic h1/p elements in email-template.html (found: {sorted(parser.tags)})"
     )
     pages_base = "https://adundo-maseno.github.io/ae-holiday-card-2026/assets"
     assert parser.pictures >= 1, "Missing <picture> reduced-motion wrapper in email-template.html"
@@ -218,7 +218,7 @@ def main() -> int:
     ]:
         assert local_asset in index_html, f"index.html missing relative asset {local_asset}"
 
-    # Verify email compatibility, VML Outlook bg, glassmorphism, claymorphism & motion craft tokens
+    # Verify email compatibility, VML Outlook bg, corporate logo palette & motion craft tokens
     for token in [
         "<!--[if mso]>",
         "<!--[if !mso]><!-->",
@@ -228,27 +228,37 @@ def main() -> int:
         "OfficeDocumentSettings",
         "@media only screen and (max-width: 580px)",
         "backdrop-filter",
-        "olive-glass-clay",
-        "clay-contact-pill",
-        "inset 0 3px 6px",
-        "inset 0 -4px 8px",
+        "#48A858",
+        "#2A7A3B",
+        "#2078A0",
+        "#144B66",
+        "#1F4A38",
+        "#B7D2C6",
         "@keyframes settleIn",
         "prefers-reduced-motion: reduce",
-        "@media (hover: hover) and (pointer: fine)",
         "cubic-bezier(0.23, 1, 0.32, 1)",
         "rotate(-3.5deg)",
-        "tabular-nums",
         f"{pages_base}/snowy-wood-bg.png",
         "display: none; max-height: 0; overflow: hidden; mso-hide: all;",
     ]:
         assert token in email_html, f"Missing required CSS/email token in email-template.html: {token!r}"
     assert "View this card in your browser" not in email_html, "Unexpected outer browser bar in email-template.html"
-    for landscape_token in ['width="600"', 'width="105" height="380"', 'width="495" height="380"']:
-        assert landscape_token in email_html, f"Missing email-body landscape geometry in email-template.html: {landscape_token}"
-        assert landscape_token in index_html, f"Missing email-body landscape geometry in index.html: {landscape_token}"
+    for landscape_token in ['width="600"', 'width="99" height="360"', 'width="501" height="360"']:
+        assert landscape_token in email_html, f"Missing email-body corporate geometry in email-template.html: {landscape_token}"
+        assert landscape_token in index_html, f"Missing email-body corporate geometry in index.html: {landscape_token}"
     assert 'width="800" bgcolor' not in email_html, "Legacy 800px card shell still in email-template.html"
     assert 'width="520" bgcolor' not in email_html, "Legacy 520px portrait card shell still in email-template.html"
     assert "#EDF2EC" not in email_html, "Unexpected outer #EDF2EC canvas wrapper in email-template.html"
+    for removed in [
+        "Our offices will be closed",
+        "Dec 21, 2026",
+        "info@agri-experience.com",
+        "+254 (20) 2626888",
+        "olive-glass-clay",
+        "clay-contact-pill",
+    ]:
+        assert removed not in email_html, f"Removed closure/contact artifact still present in email-template.html: {removed!r}"
+        assert removed not in index_html, f"Removed closure/contact artifact still present in index.html: {removed!r}"
 
     # Anti-AI-slop & forbidden pattern checks
     for forbidden in [
@@ -258,7 +268,7 @@ def main() -> int:
     ]:
         assert forbidden not in email_html, f"Forbidden anti-pattern found in email-template.html: {forbidden!r}"
 
-    # Required Agri Experience Limited copy, signature & dates
+    # Required Agri Experience Limited copy, signature & website
     for phrase in [
         "Happy",
         "HOLIDAYS",
@@ -269,27 +279,17 @@ def main() -> int:
         "With warmest wishes,",
         "Mulemia Maina",
         "Managing Director",
-        "Our offices will be closed:",
-        "Dec 21, 2026 &ndash; Jan 6, 2027",
-        "info@agri-experience.com",
-        "+254 (20) 2626888",
-        "tel:+254202626888",
         'href="https://www.agri-experience.com"',
     ]:
         assert phrase in email_html, f"Missing required copy in email-template.html: {phrase!r}"
 
-    # 5. Programmatic WCAG 2.2 AA contrast verification
+    # 5. Programmatic WCAG 2.2 AA contrast verification for Corporate Palette
     card_bg = hex_to_rgb("#FAFAFA")
-    olive_composited = blend_rgba(hex_to_rgb("#4F6B28"), 0.92, card_bg)
     contrast_checks = [
-        ("Happy script (#4C731A on #FAFAFA)", hex_to_rgb("#4C731A"), card_bg, 4.5),
-        ("HOLIDAYS display (#A62417 on #FAFAFA)", hex_to_rgb("#A62417"), card_bg, 4.5),
-        ("Greeting body (#335415 on #FAFAFA)", hex_to_rgb("#335415"), card_bg, 7.0),
-        ("Closure heading/dates (#FFFFFF on olive glass)", hex_to_rgb("#FFFFFF"), olive_composited, 4.5),
-        ("Closure reopen note (#F4FAF0 on olive glass)", hex_to_rgb("#F4FAF0"), olive_composited, 4.5),
-        ("Contact pill email (#1B5F7A on #FFFFFF)", hex_to_rgb("#1B5F7A"), hex_to_rgb("#FFFFFF"), 4.5),
-        ("Contact pill phone (#163B24 on #FFFFFF)", hex_to_rgb("#163B24"), hex_to_rgb("#FFFFFF"), 7.0),
-        ("Contact pill border (#6B7E5E on #FAFAFA UI 3:1)", hex_to_rgb("#6B7E5E"), card_bg, 3.0),
+        ("Happy script (#2A7A3B on #FAFAFA)", hex_to_rgb("#2A7A3B"), card_bg, 4.5),
+        ("HOLIDAYS display (#2078A0 on #FAFAFA)", hex_to_rgb("#2078A0"), card_bg, 4.5),
+        ("Lead greeting / name (#144B66 on #FAFAFA)", hex_to_rgb("#144B66"), card_bg, 7.0),
+        ("Greeting body (#1F4A38 on #FAFAFA)", hex_to_rgb("#1F4A38"), card_bg, 7.0),
     ]
     for label, fg, bg, minimum in contrast_checks:
         ratio = contrast_ratio(fg, bg)
@@ -322,20 +322,14 @@ def main() -> int:
         "f-signoff",
         "f-sender-name",
         "f-sender-role",
-        "f-closure-heading",
-        "f-dates-line1",
-        "f-dates-line2",
-        "f-reopen-note",
-        "f-urgent-email",
-        "f-urgent-phone",
         "f-website-url",
         "f-base-url",
         "Desktop Email (600px)",
         "Warm Christmas Greetings from Agri Experience Limited!",
         "Mulemia Maina",
         "Managing Director",
-        "+254 (20) 2626888",
-        "Dec 21, 2026 – Jan 6, 2027",
+        "#48A858",
+        "#2078A0",
         "https://www.agri-experience.com",
         "https://adundo-maseno.github.io/ae-holiday-card-2026/assets",
         "buildCardOnlyCopyHtml",
