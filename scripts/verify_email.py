@@ -226,7 +226,7 @@ def main() -> int:
         "<v:rect",
         "<v:fill",
         "OfficeDocumentSettings",
-        "@media only screen and (max-width: 680px)",
+        "@media only screen and (max-width: 580px)",
         "backdrop-filter",
         "olive-glass-clay",
         "clay-contact-pill",
@@ -243,10 +243,10 @@ def main() -> int:
     ]:
         assert token in email_html, f"Missing required CSS/email token in email-template.html: {token!r}"
     assert "View this card in your browser" not in email_html, "Unexpected outer browser bar in email-template.html"
-    for landscape_token in ['width="800"', 'width="166" height="600"', 'width="634" height="600"']:
-        assert landscape_token in email_html, f"Missing landscape geometry in email-template.html: {landscape_token}"
-        assert landscape_token in index_html, f"Missing landscape geometry in index.html: {landscape_token}"
-    assert 'width="600" bgcolor' not in email_html, "Legacy 600px card shell still in email-template.html"
+    for landscape_token in ['width="600"', 'width="144" height="520"', 'width="456" height="520"']:
+        assert landscape_token in email_html, f"Missing email-body landscape geometry in email-template.html: {landscape_token}"
+        assert landscape_token in index_html, f"Missing email-body landscape geometry in index.html: {landscape_token}"
+    assert 'width="800" bgcolor' not in email_html, "Legacy 800px card shell still in email-template.html"
     assert 'width="520" bgcolor' not in email_html, "Legacy 520px portrait card shell still in email-template.html"
     assert "#EDF2EC" not in email_html, "Unexpected outer #EDF2EC canvas wrapper in email-template.html"
 
@@ -330,7 +330,7 @@ def main() -> int:
         "f-urgent-phone",
         "f-website-url",
         "f-base-url",
-        "Desktop Landscape (800px)",
+        "Desktop Email (600px)",
         "Warm Christmas Greetings from Agri Experience Limited!",
         "Mulemia Maina",
         "Managing Director",
