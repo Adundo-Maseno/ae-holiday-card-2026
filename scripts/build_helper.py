@@ -468,10 +468,15 @@ We look forward to another year of growing together and making every season coun
           }
           const cls = isInline ? "" : ' class="greeting-copy"';
           const mb = isLast ? "12px" : "6px";
-          const bodyHtml = escHtml(p).replace(
-            /Agri Experience Limited/g,
-            '<strong style="font-weight: 700; color: #144B66;">Agri Experience Limited</strong>'
-          );
+          const bodyHtml = escHtml(p)
+            .replace(
+              /Agri Experience Limited/g,
+              '<strong style="font-weight: 700; color: #144B66;">Agri Experience Limited</strong>'
+            )
+            .replace(
+              /(making every season count!)/gi,
+              '<strong style="font-weight: 600; color: #2078A0;">$1</strong>'
+            );
           return `<p${cls} style="margin: 0 0 ${mb} 0; font-family: ${fontStack}; font-size: 12px; line-height: 17.5px; font-weight: 400; color: #1F4A38; text-align: center;">${bodyHtml}</p>`;
         })
         .join("\n                      ");
@@ -785,29 +790,23 @@ We look forward to another year of growing together and making every season coun
         : "'Plus Jakarta Sans', 'Segoe UI', Arial, Helvetica, sans-serif";
       const rows = [];
       if (signoff) {
-        rows.push(`<tr><td align="left" style="font-family: ${fontStack}; font-size: 11.5px; line-height: 16px; font-style: italic; font-weight: 400; color: #2A7A3B; text-align: left;">${escHtml(signoff)}</td></tr>`);
+        rows.push(`<tr><td align="center" style="font-family: ${fontStack}; font-size: 11.5px; line-height: 16px; font-style: italic; font-weight: 400; color: #2A7A3B; text-align: center;">${escHtml(signoff)}</td></tr>`);
       }
       if (senderName) {
-        rows.push(`<tr><td align="left" style="padding-top: 2px; font-family: ${fontStack}; font-size: 14px; line-height: 18px; font-weight: 700; color: #144B66; text-align: left;">${escHtml(senderName)}</td></tr>`);
+        rows.push(`<tr><td align="center" style="padding-top: 2px; font-family: ${fontStack}; font-size: 14px; line-height: 18px; font-weight: 700; color: #144B66; text-align: center;">${escHtml(senderName)}</td></tr>`);
       }
       if (senderRole) {
-        rows.push(`<tr><td align="left" style="font-family: ${fontStack}; font-size: 11px; line-height: 15px; font-weight: 600; color: #2078A0; text-align: left;">${escHtml(senderRole)}</td></tr>`);
+        rows.push(`<tr><td align="center" style="font-family: ${fontStack}; font-size: 11px; line-height: 15px; font-weight: 600; color: #2078A0; text-align: center;">${escHtml(senderRole)}</td></tr>`);
       }
       const cls = isInline ? "" : ' class="anim-signature"';
       return `
-                  <tr>
-                    <td align="center"${cls} style="padding: 0;">
-                      <table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin: 0 auto;">
                         <tr>
-                          <td align="left" style="border-left: 3px solid #48A858; padding: 2px 0 2px 12px; text-align: left;">
-                            <table role="presentation" cellpadding="0" cellspacing="0" border="0">
+                          <td align="center"${cls} style="padding: 0;">
+                            <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%">
                               ${rows.join("\n                              ")}
                             </table>
                           </td>
-                        </tr>
-                      </table>
-                    </td>
-                  </tr>`;
+                        </tr>`;
     }
 
     function buildEmailBodyInner(data, assets) {
@@ -831,17 +830,6 @@ We look forward to another year of growing together and making every season coun
 
           <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="600" bgcolor="#FAFAFA" class="email-container glass-card anim-card" style="width: 100%; max-width: 600px; margin: 0 auto; background-color: #FAFAFA; border: 1px solid #B7D2C6; border-radius: 22px; overflow: hidden; box-shadow: 0 18px 40px rgba(20, 75, 102, 0.12);">
 
-            <tr>
-              <td colspan="2" style="padding: 0; margin: 0; line-height: 0; font-size: 0;">
-                <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" style="width: 100%;">
-                  <tr>
-                    <td width="50%" height="3" bgcolor="#48A858" style="width: 50%; height: 3px; background-color: #48A858; line-height: 0; font-size: 0;">&nbsp;</td>
-                    <td width="50%" height="3" bgcolor="#2078A0" style="width: 50%; height: 3px; background-color: #2078A0; line-height: 0; font-size: 0;">&nbsp;</td>
-                  </tr>
-                </table>
-              </td>
-            </tr>
-
             <!--[if !mso]><!-->
             <tr class="mobile-garland-row" style="display: none; max-height: 0; overflow: hidden; mso-hide: all;">
               <td colspan="2" align="center" valign="top" bgcolor="#FAFAFA" class="mobile-garland-cell" style="display: none; max-height: 0; overflow: hidden; mso-hide: all; background-color: #FAFAFA; padding: 0; margin: 0; line-height: 0; font-size: 0;">
@@ -858,13 +846,26 @@ We look forward to another year of growing together and making every season coun
                 </picture>
               </td>
 
-              <td width="501" height="360" valign="middle" align="center" bgcolor="#FAFAFA" background="${escHtml(assets.snowyBg)}" class="snowy-content-col" style="width: 501px; height: 360px; padding: 16px 24px 16px 22px; background-color: #FAFAFA; background-image: url('${escCssUrl(assets.snowyBg)}'); background-size: cover; background-position: right top; background-repeat: no-repeat; box-sizing: border-box;">
+              <td width="501" height="360" valign="top" align="center" bgcolor="#FAFAFA" background="${escHtml(assets.snowyBg)}" class="snowy-content-col" style="width: 501px; height: 360px; padding: 0; background-color: #FAFAFA; background-image: url('${escCssUrl(assets.snowyBg)}'); background-size: cover; background-position: right top; background-repeat: no-repeat; box-sizing: border-box;">
                 <!--[if gte mso 9]>
                 <v:rect xmlns:v="urn:schemas-microsoft-com:vml" fill="true" stroke="false" style="width:501px;height:360px;">
                   <v:fill type="frame" src="${escHtml(assets.snowyBg)}" color="#FAFAFA" />
-                  <v:textbox style="mso-fit-shape-to-text:true" inset="16px,24px,16px,22px">
+                  <v:textbox style="mso-fit-shape-to-text:true" inset="0px,0px,0px,0px">
                 <![endif]-->
                 <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%">
+                  <tr>
+                    <td style="padding: 0; margin: 0; line-height: 0; font-size: 0;">
+                      <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" style="width: 100%;">
+                        <tr>
+                          <td width="50%" height="3" bgcolor="#48A858" style="width: 50%; height: 3px; background-color: #48A858; line-height: 0; font-size: 0;">&nbsp;</td>
+                          <td width="50%" height="3" bgcolor="#2078A0" style="width: 50%; height: 3px; background-color: #2078A0; line-height: 0; font-size: 0;">&nbsp;</td>
+                        </tr>
+                      </table>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td align="center" style="padding: 15px 18px 16px 18px;">
+                      <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%">
 
                   <tr>
                     <td align="center" style="padding: 0 0 10px 0;">
@@ -890,7 +891,7 @@ We look forward to another year of growing together and making every season coun
                   </tr>
 
                   <tr>
-                    <td align="center" class="greeting-cell anim-message" style="padding: 0 6px;">
+                    <td align="center" class="greeting-cell anim-message" style="padding: 0 2px;">
                       ${formatGreetingParagraphs(data.greeting, false)}
                       <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="68" style="width: 68px; margin: 0 auto 12px auto;">
                         <tr>
@@ -902,6 +903,9 @@ We look forward to another year of growing together and making every season coun
                   </tr>
 ${buildSignatureBlock(data, false)}
 
+                      </table>
+                    </td>
+                  </tr>
                 </table>
                 <!--[if gte mso 9]>
                   </v:textbox>
@@ -928,21 +932,24 @@ ${buildSignatureBlock(data, false)}
       const siteHref = /^https?:\/\//i.test(rawSite) ? rawSite : "https://" + rawSite;
       return `<table role="presentation" cellpadding="0" cellspacing="0" border="0" width="600" bgcolor="#FAFAFA" style="width: 600px; max-width: 100%; background-color: #FAFAFA; border: 1px solid #B7D2C6; border-radius: 22px; overflow: hidden; border-collapse: separate;">
   <tr>
-    <td colspan="2" style="padding: 0; margin: 0; line-height: 0; font-size: 0;">
-      <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" style="width: 100%;">
-        <tr>
-          <td width="50%" height="3" bgcolor="#48A858" style="width: 50%; height: 3px; background-color: #48A858; line-height: 0; font-size: 0;">&nbsp;</td>
-          <td width="50%" height="3" bgcolor="#2078A0" style="width: 50%; height: 3px; background-color: #2078A0; line-height: 0; font-size: 0;">&nbsp;</td>
-        </tr>
-      </table>
-    </td>
-  </tr>
-  <tr>
     <td width="99" valign="top" align="left" bgcolor="#FAFAFA" style="width: 99px; min-width: 99px; max-width: 99px; padding: 0; margin: 0; font-size: 0; line-height: 0; background-color: #FAFAFA;">
       <img src="${escHtml(assets.garlandMain)}" width="99" height="360" alt="Festive evergreen pine garland with pinecones, red berries, glittering silver baubles, and glossy crimson ornaments" style="width: 99px; height: 360px; display: block; border: 0;" />
     </td>
-    <td width="501" height="360" valign="middle" align="center" bgcolor="#FAFAFA" background="${escHtml(assets.snowyBg)}" style="width: 501px; height: 360px; padding: 16px 24px 16px 22px; background-color: #FAFAFA; background-image: url('${escCssUrl(assets.snowyBg)}'); background-size: cover; background-position: right top; background-repeat: no-repeat; box-sizing: border-box;">
+    <td width="501" height="360" valign="top" align="center" bgcolor="#FAFAFA" background="${escHtml(assets.snowyBg)}" style="width: 501px; height: 360px; padding: 0; background-color: #FAFAFA; background-image: url('${escCssUrl(assets.snowyBg)}'); background-size: cover; background-position: right top; background-repeat: no-repeat; box-sizing: border-box;">
       <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%">
+        <tr>
+          <td style="padding: 0; margin: 0; line-height: 0; font-size: 0;">
+            <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" style="width: 100%;">
+              <tr>
+                <td width="50%" height="3" bgcolor="#48A858" style="width: 50%; height: 3px; background-color: #48A858; line-height: 0; font-size: 0;">&nbsp;</td>
+                <td width="50%" height="3" bgcolor="#2078A0" style="width: 50%; height: 3px; background-color: #2078A0; line-height: 0; font-size: 0;">&nbsp;</td>
+              </tr>
+            </table>
+          </td>
+        </tr>
+        <tr>
+          <td align="center" style="padding: 15px 18px 16px 18px;">
+            <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%">
         <tr>
           <td align="center" style="padding: 0 0 10px 0;">
             <table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin: 0 auto;">
@@ -966,7 +973,7 @@ ${buildSignatureBlock(data, false)}
           </td>
         </tr>
         <tr>
-          <td align="center" style="padding: 0 6px;">
+          <td align="center" style="padding: 0 2px;">
             ${formatGreetingParagraphs(data.greeting, true)}
             <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="68" style="width: 68px; margin: 0 auto 12px auto;">
               <tr>
@@ -977,6 +984,9 @@ ${buildSignatureBlock(data, false)}
           </td>
         </tr>
 ${buildSignatureBlock(data, true)}
+            </table>
+          </td>
+        </tr>
       </table>
     </td>
   </tr>
