@@ -498,7 +498,7 @@ We look forward to another year of growing together and making every season coun
             return `<p${cls} style="margin: 0 0 5px 0; font-family: ${fontStack}; font-size: 12.5px; line-height: 17px; font-weight: 700; color: #27430E; text-align: center;">${escHtml(p)}</p>`;
           }
           const cls = isInline ? "" : ' class="greeting-copy"';
-          const mb = isLast ? "9px" : "5px";
+          const mb = isLast ? "8px" : "5px";
           const bodyHtml = escHtml(p).replace(
             /Agri Experience Limited/g,
             '<strong style="font-weight: 700; color: #27430E;">Agri Experience Limited</strong>'
@@ -628,7 +628,7 @@ We look forward to another year of growing together and making every season coun
       background-color: #FAFAFA;
       -webkit-backdrop-filter: blur(16px) saturate(125%);
       backdrop-filter: blur(16px) saturate(125%);
-      border: 1px solid #D8E2D7 !important;
+      border: 1px solid #C5D4C2 !important;
       border-radius: 22px !important;
       box-shadow:
         0 18px 40px rgba(34, 62, 24, 0.12),
@@ -703,13 +703,13 @@ We look forward to another year of growing together and making every season coun
       background-color: rgba(79, 107, 40, 0.92) !important;
       -webkit-backdrop-filter: blur(10px) saturate(120%);
       backdrop-filter: blur(10px) saturate(120%);
-      border: 2px solid #456618 !important;
+      border: 1.5px solid #4B6822 !important;
       border-radius: 11px !important;
       box-shadow:
-        0 10px 22px rgba(51, 84, 21, 0.20),
-        0 3px 8px rgba(51, 84, 21, 0.10),
-        inset 0 3px 6px rgba(255, 255, 255, 0.28),
-        inset 0 -4px 8px rgba(34, 56, 12, 0.34);
+        0 8px 18px rgba(51, 84, 21, 0.16),
+        0 2px 6px rgba(51, 84, 21, 0.08),
+        inset 0 3px 6px rgba(255, 255, 255, 0.24),
+        inset 0 -4px 8px rgba(34, 56, 12, 0.28);
       transition: transform 200ms cubic-bezier(0.23, 1, 0.32, 1), box-shadow 200ms cubic-bezier(0.23, 1, 0.32, 1);
     }
     .closure-heading {
@@ -903,11 +903,17 @@ We look forward to another year of growing together and making every season coun
         padding-bottom: 0 !important;
       }
       .header-logo-cell {
-        padding-right: 8px !important;
+        padding-right: 0 !important;
+      }
+      .header-sep-cell {
+        padding: 0 8px !important;
       }
       .header-logo-cell img {
         width: 74px !important;
         height: auto !important;
+      }
+      .greeting-cell {
+        padding: 0 4px !important;
       }
       .happy-script {
         font-size: 28px !important;
@@ -963,19 +969,25 @@ We look forward to another year of growing together and making every season coun
         : "'Plus Jakarta Sans', 'Segoe UI', Arial, Helvetica, sans-serif";
       const rows = [];
       if (signoff) {
-        rows.push(`<tr><td align="center" style="font-family: ${fontStack}; font-size: 11px; line-height: 15px; font-style: italic; font-weight: 400; color: #4C731A; text-align: center;">${escHtml(signoff)}</td></tr>`);
+        rows.push(`<tr><td align="left" style="font-family: ${fontStack}; font-size: 11px; line-height: 15px; font-style: italic; font-weight: 400; color: #4C731A; text-align: left;">${escHtml(signoff)}</td></tr>`);
       }
       if (senderName) {
-        rows.push(`<tr><td align="center" style="padding-top: 2px; font-family: ${fontStack}; font-size: 13.5px; line-height: 17px; font-weight: 700; color: #163B24; text-align: center;">${escHtml(senderName)}</td></tr>`);
+        rows.push(`<tr><td align="left" style="padding-top: 2px; font-family: ${fontStack}; font-size: 13.5px; line-height: 17px; font-weight: 700; color: #163B24; text-align: left;">${escHtml(senderName)}</td></tr>`);
       }
       if (senderRole) {
-        rows.push(`<tr><td align="center" style="font-family: ${fontStack}; font-size: 11px; line-height: 15px; font-weight: 600; color: #3D5243; text-align: center;">${escHtml(senderRole)}</td></tr>`);
+        rows.push(`<tr><td align="left" style="font-family: ${fontStack}; font-size: 11px; line-height: 15px; font-weight: 600; color: #3D5243; text-align: left;">${escHtml(senderRole)}</td></tr>`);
       }
       const cls = isInline ? "" : ' class="split-col anim-signature"';
       return `
                           <td width="180" valign="middle" align="center"${cls} style="width: 180px; padding-right: 12px; text-align: center;">
-                            <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%">
-                              ${rows.join("\n                              ")}
+                            <table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin: 0 auto;">
+                              <tr>
+                                <td align="left" style="border-left: 2px solid rgba(76, 115, 26, 0.35); padding: 1px 0 1px 10px; text-align: left;">
+                                  <table role="presentation" cellpadding="0" cellspacing="0" border="0">
+                                    ${rows.join("\n                                    ")}
+                                  </table>
+                                </td>
+                              </tr>
                             </table>
                           </td>`;
     }
@@ -1020,7 +1032,7 @@ We look forward to another year of growing together and making every season coun
           <td align="center" valign="top" width="600">
           <![endif]-->
 
-          <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="600" bgcolor="#FAFAFA" class="email-container glass-card anim-card" style="width: 100%; max-width: 600px; margin: 0 auto; background-color: #FAFAFA; border: 1px solid #D8E2D7; border-radius: 22px; overflow: hidden; box-shadow: 0 18px 40px rgba(34, 62, 24, 0.12);">
+          <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="600" bgcolor="#FAFAFA" class="email-container glass-card anim-card" style="width: 100%; max-width: 600px; margin: 0 auto; background-color: #FAFAFA; border: 1px solid #C5D4C2; border-radius: 22px; overflow: hidden; box-shadow: 0 18px 40px rgba(34, 62, 24, 0.12);">
 
             <!--[if !mso]><!-->
             <tr class="mobile-garland-row" style="display: none; max-height: 0; overflow: hidden; mso-hide: all;">
@@ -1050,12 +1062,15 @@ We look forward to another year of growing together and making every season coun
                     <td align="center" style="padding: 0 0 8px 0;">
                       <table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin: 0 auto;">
                         <tr>
-                          <td valign="middle" align="left" class="header-logo-cell anim-logo" style="padding: 0 12px 0 0;">
+                          <td valign="middle" align="left" class="header-logo-cell anim-logo" style="padding: 0;">
                             <a href="${escHtml(siteHref)}" target="_blank" rel="noopener noreferrer" aria-label="Visit Agri Experience Limited website" class="logo-link" style="display: inline-block; text-decoration: none; border: 0;">
                               <img src="${escHtml(assets.logo)}" width="92" height="50" alt="Agri Experience Limited — making every season count" class="brand-logo" style="width: 92px; height: 50px; display: block; border: 0; color: #24662D; font-family: Georgia, 'Times New Roman', serif; font-size: 12px; font-weight: bold;" />
                             </a>
                           </td>
-                          <td valign="middle" align="left" class="header-title-cell anim-title" style="padding: 0;">
+                          <td valign="middle" align="center" class="header-sep-cell" style="padding: 0 12px;">
+                            <div style="width: 1px; height: 28px; background-color: rgba(76, 115, 26, 0.24); font-size: 0; line-height: 0;">&nbsp;</div>
+                          </td>
+                          <td valign="middle" align="left" class="header-title-cell anim-title" style="padding: 2px 0 0 0;">
                             <h1 style="margin: 0; padding: 0; text-align: left; font-weight: normal; white-space: nowrap;">
                               <span class="happy-script" style="font-family: 'Satisfy', 'Brush Script MT', 'Segoe Script', Georgia, cursive; font-size: 34px; line-height: 38px; font-weight: 400; color: #4C731A; display: inline-block; vertical-align: baseline; margin-right: 6px;">${escHtml(data.titleLine1)}</span>
                               <span class="holidays-display" style="font-family: 'Montserrat', 'Arial Black', Impact, 'Segoe UI', sans-serif; font-size: 23px; line-height: 28px; font-weight: 900; color: #A62417; letter-spacing: 0.5px; display: inline-block; vertical-align: baseline;">${escHtml(data.titleLine2)}</span>
@@ -1067,17 +1082,18 @@ We look forward to another year of growing together and making every season coun
                   </tr>
 
                   <tr>
-                    <td align="center" class="anim-message" style="padding: 0;">
+                    <td align="center" class="greeting-cell anim-message" style="padding: 0 10px;">
                       ${formatGreetingParagraphs(data.greeting, false)}
+                      <div style="width: 100%; max-width: 360px; height: 1px; background-color: rgba(76, 115, 26, 0.16); margin: 0 auto 8px auto; font-size: 0; line-height: 0;">&nbsp;</div>
                     </td>
                   </tr>
 
                   <tr>
-                    <td align="center" style="padding: 0 0 8px 0;">
+                    <td align="center" style="padding: 0 0 9px 0;">
                       <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%">
                         <tr>${sigCell}
                           <td${closureWidthAttr} valign="middle" align="center" class="split-col anim-closure" style="${closureWidthStyle}text-align: center;">
-                            <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" bgcolor="#4F6B28" class="olive-glass-clay" style="width: 100%; max-width: 245px; margin: 0 auto; background-color: #4F6B28; border: 2px solid #456618; border-radius: 11px; border-collapse: separate;">
+                            <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" bgcolor="#4F6B28" class="olive-glass-clay" style="width: 100%; max-width: 232px; margin: 0 auto; background-color: #4F6B28; border: 1.5px solid #4B6822; border-radius: 11px; border-collapse: separate;">
                               <tr>
                                 <td align="center" style="padding: 6px 12px 6px 12px;">
                                   <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%">
@@ -1104,17 +1120,17 @@ We look forward to another year of growing together and making every season coun
                   </tr>
 
                   <tr>
-                    <td align="center" class="anim-contact" style="padding: 0;">
-                      <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" bgcolor="#FFFFFF" class="clay-contact-pill" style="width: 100%; max-width: 290px; margin: 0 auto; background-color: #FFFFFF; border: 1.5px solid #6B7E5E; border-radius: 999px; border-collapse: separate;">
+                    <td align="center" class="anim-contact" style="padding: 2px 0 0 0;">
+                      <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" bgcolor="#FFFFFF" class="clay-contact-pill" style="width: 100%; max-width: 308px; margin: 0 auto; background-color: #FFFFFF; border: 1.5px solid #6B7E5E; border-radius: 999px; border-collapse: separate;">
                         <tr>
                           <td align="center" valign="middle" class="pill-cell" style="padding: 0 2px 0 6px; text-align: center;">
-                            <a href="mailto:${escHtml(data.urgentEmail)}" class="pill-link" style="color: #1B5F7A; display: inline-block; box-sizing: border-box; min-height: 30px; padding: 7px 10px; font-family: 'Plus Jakarta Sans', 'Segoe UI', Arial, Helvetica, sans-serif; font-size: 10px; line-height: 16px; font-weight: 700; text-decoration: none; text-align: center; white-space: nowrap;">${escHtml(data.urgentEmail)}</a>
+                            <a href="mailto:${escHtml(data.urgentEmail)}" class="pill-link" style="color: #1B5F7A; display: inline-block; box-sizing: border-box; min-height: 30px; padding: 7px 10px; font-family: 'Plus Jakarta Sans', 'Segoe UI', Arial, Helvetica, sans-serif; font-size: 10px; line-height: 16px; font-weight: 700; text-decoration: none; text-align: center; white-space: nowrap;">&#9993;&nbsp;${escHtml(data.urgentEmail)}</a>
                           </td>
                           <td align="center" valign="middle" class="pill-sep" style="width: 1px; padding: 7px 0;">
                             <div style="width: 1px; height: 14px; background-color: rgba(107, 126, 94, 0.28); font-size: 0; line-height: 0;">&nbsp;</div>
                           </td>
                           <td align="center" valign="middle" class="pill-cell" style="padding: 0 6px 0 2px; text-align: center;">
-                            <a href="tel:${escHtml(cleanTel)}" class="pill-link" style="color: #163B24; display: inline-block; box-sizing: border-box; min-height: 30px; padding: 7px 10px; font-family: 'Plus Jakarta Sans', 'Segoe UI', Arial, Helvetica, sans-serif; font-size: 10px; line-height: 16px; font-weight: 700; text-decoration: none; text-align: center; white-space: nowrap;">${escHtml(data.urgentPhone)}</a>
+                            <a href="tel:${escHtml(cleanTel)}" class="pill-link" style="color: #163B24; display: inline-block; box-sizing: border-box; min-height: 30px; padding: 7px 10px; font-family: 'Plus Jakarta Sans', 'Segoe UI', Arial, Helvetica, sans-serif; font-size: 10px; line-height: 16px; font-weight: 700; text-decoration: none; text-align: center; white-space: nowrap;">&#9742;&nbsp;${escHtml(data.urgentPhone)}</a>
                           </td>
                         </tr>
                       </table>
@@ -1165,7 +1181,7 @@ We look forward to another year of growing together and making every season coun
       const sigCell = buildSignatureCell(data, true);
       const closureWidthAttr = sigCell ? ' width="281"' : "";
       const closureWidthStyle = sigCell ? "width: 281px; " : "";
-      return `<table role="presentation" cellpadding="0" cellspacing="0" border="0" width="600" bgcolor="#FAFAFA" style="width: 600px; max-width: 100%; background-color: #FAFAFA; border: 1px solid #D8E2D7; border-radius: 22px; overflow: hidden; border-collapse: separate;">
+      return `<table role="presentation" cellpadding="0" cellspacing="0" border="0" width="600" bgcolor="#FAFAFA" style="width: 600px; max-width: 100%; background-color: #FAFAFA; border: 1px solid #C5D4C2; border-radius: 22px; overflow: hidden; border-collapse: separate;">
   <tr>
     <td width="105" valign="top" align="left" bgcolor="#FAFAFA" style="width: 105px; min-width: 105px; max-width: 105px; padding: 0; margin: 0; font-size: 0; line-height: 0; background-color: #FAFAFA;">
       <img src="${escHtml(assets.garlandMain)}" width="105" height="380" alt="Festive evergreen pine garland with pinecones, red berries, glittering silver baubles, and glossy crimson ornaments" style="width: 105px; height: 380px; display: block; border: 0;" />
@@ -1176,12 +1192,15 @@ We look forward to another year of growing together and making every season coun
           <td align="center" style="padding: 0 0 8px 0;">
             <table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin: 0 auto;">
               <tr>
-                <td valign="middle" align="left" style="padding: 0 12px 0 0;">
+                <td valign="middle" align="left" style="padding: 0;">
                   <a href="${escHtml(siteHref)}" target="_blank" rel="noopener noreferrer" aria-label="Visit Agri Experience Limited website" style="display: inline-block; text-decoration: none; border: 0;">
                     <img src="${escHtml(assets.logo)}" width="92" height="50" alt="Agri Experience Limited — making every season count" style="width: 92px; height: 50px; display: block; border: 0;" />
                   </a>
                 </td>
-                <td valign="middle" align="left" style="padding: 0;">
+                <td valign="middle" align="center" style="padding: 0 12px;">
+                  <div style="width: 1px; height: 28px; background-color: rgba(76, 115, 26, 0.24); font-size: 0; line-height: 0;">&nbsp;</div>
+                </td>
+                <td valign="middle" align="left" style="padding: 2px 0 0 0;">
                   <div style="margin: 0; padding: 0; text-align: left; white-space: nowrap;">
                     <span style="font-family: 'Brush Script MT', 'Segoe Script', Georgia, cursive; font-size: 32px; line-height: 36px; font-weight: 400; color: #4C731A; display: inline-block; vertical-align: baseline; margin-right: 6px;">${escHtml(data.titleLine1)}</span>
                     <span style="font-family: 'Arial Black', Impact, 'Segoe UI', sans-serif; font-size: 22px; line-height: 26px; font-weight: 900; color: #A62417; letter-spacing: 0.5px; display: inline-block; vertical-align: baseline;">${escHtml(data.titleLine2)}</span>
@@ -1192,16 +1211,17 @@ We look forward to another year of growing together and making every season coun
           </td>
         </tr>
         <tr>
-          <td align="center" style="padding: 0;">
+          <td align="center" style="padding: 0 10px;">
             ${formatGreetingParagraphs(data.greeting, true)}
+            <div style="width: 100%; max-width: 360px; height: 1px; background-color: rgba(76, 115, 26, 0.16); margin: 0 auto 8px auto; font-size: 0; line-height: 0;">&nbsp;</div>
           </td>
         </tr>
         <tr>
-          <td align="center" style="padding: 0 0 8px 0;">
+          <td align="center" style="padding: 0 0 9px 0;">
             <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%">
               <tr>${sigCell}
                 <td${closureWidthAttr} valign="middle" align="center" style="${closureWidthStyle}text-align: center;">
-                  <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" bgcolor="#4F6B28" style="width: 100%; max-width: 245px; margin: 0 auto; background-color: #4F6B28; border: 2px solid #456618; border-radius: 11px; border-collapse: separate;">
+                  <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" bgcolor="#4F6B28" style="width: 100%; max-width: 232px; margin: 0 auto; background-color: #4F6B28; border: 1.5px solid #4B6822; border-radius: 11px; border-collapse: separate;">
                     <tr>
                       <td align="center" style="padding: 6px 12px 6px 12px;">
                         <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%">
@@ -1225,17 +1245,17 @@ We look forward to another year of growing together and making every season coun
           </td>
         </tr>
         <tr>
-          <td align="center" style="padding: 0;">
-            <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" bgcolor="#FFFFFF" style="width: 100%; max-width: 290px; margin: 0 auto; background-color: #FFFFFF; border: 1.5px solid #6B7E5E; border-radius: 999px; border-collapse: separate;">
+          <td align="center" style="padding: 2px 0 0 0;">
+            <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" bgcolor="#FFFFFF" style="width: 100%; max-width: 308px; margin: 0 auto; background-color: #FFFFFF; border: 1.5px solid #6B7E5E; border-radius: 999px; border-collapse: separate;">
               <tr>
                 <td align="center" valign="middle" style="padding: 0 2px 0 6px; text-align: center;">
-                  <a href="mailto:${escHtml(data.urgentEmail)}" style="color: #1B5F7A; display: inline-block; padding: 7px 10px; font-family: 'Segoe UI', Arial, Helvetica, sans-serif; font-size: 10px; line-height: 16px; font-weight: 700; text-decoration: none; text-align: center; white-space: nowrap;">${escHtml(data.urgentEmail)}</a>
+                  <a href="mailto:${escHtml(data.urgentEmail)}" style="color: #1B5F7A; display: inline-block; padding: 7px 10px; font-family: 'Segoe UI', Arial, Helvetica, sans-serif; font-size: 10px; line-height: 16px; font-weight: 700; text-decoration: none; text-align: center; white-space: nowrap;">&#9993;&nbsp;${escHtml(data.urgentEmail)}</a>
                 </td>
                 <td align="center" valign="middle" style="width: 1px; padding: 7px 0;">
                   <div style="width: 1px; height: 14px; background-color: rgba(107, 126, 94, 0.28); font-size: 0; line-height: 0;">&nbsp;</div>
                 </td>
                 <td align="center" valign="middle" style="padding: 0 6px 0 2px; text-align: center;">
-                  <a href="tel:${escHtml(cleanTel)}" style="color: #163B24; display: inline-block; padding: 7px 10px; font-family: 'Segoe UI', Arial, Helvetica, sans-serif; font-size: 10px; line-height: 16px; font-weight: 700; text-decoration: none; text-align: center; white-space: nowrap;">${escHtml(data.urgentPhone)}</a>
+                  <a href="tel:${escHtml(cleanTel)}" style="color: #163B24; display: inline-block; padding: 7px 10px; font-family: 'Segoe UI', Arial, Helvetica, sans-serif; font-size: 10px; line-height: 16px; font-weight: 700; text-decoration: none; text-align: center; white-space: nowrap;">&#9742;&nbsp;${escHtml(data.urgentPhone)}</a>
                 </td>
               </tr>
             </table>
