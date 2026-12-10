@@ -272,17 +272,25 @@ def main() -> int:
     for phrase in [
         "Happy",
         "HOLIDAYS",
-        "Warm Christmas Greetings from Agri Experience Limited!",
+        "Christmas Greetings from Agri Experience Limited!",
         "As the year comes to a close, we want to thank you sincerely for your trust, friendship, and partnership.",
         "May this festive season bring you and your loved ones joy, peace, laughter, and precious moments together.",
         "We look forward to another year of growing together and",
         "making every season count!",
         "With warmest wishes,",
-        "Mulemia Maina",
-        "Managing Director",
+        "Agri Experience Family",
         'href="https://www.agri-experience.com"',
     ]:
         assert phrase in email_html, f"Missing required copy in email-template.html: {phrase!r}"
+
+    for stale in [
+        "Warm Christmas Greetings",
+        "We wish you a wonderful Christmas and a New Year",
+        "Mulemia Maina",
+        "Managing Director",
+    ]:
+        assert stale not in email_html, f"Stale copy still present in email-template.html: {stale!r}"
+        assert stale not in index_html, f"Stale copy still present in index.html: {stale!r}"
 
     # 5. Programmatic WCAG 2.2 AA contrast verification for Corporate Palette
     card_bg = hex_to_rgb("#FAFAFA")
@@ -326,9 +334,8 @@ def main() -> int:
         "f-website-url",
         "f-base-url",
         "Desktop Email (600px)",
-        "Warm Christmas Greetings from Agri Experience Limited!",
-        "Mulemia Maina",
-        "Managing Director",
+        "Christmas Greetings from Agri Experience Limited!",
+        "Agri Experience Family",
         "#48A858",
         "#2078A0",
         "https://www.agri-experience.com",

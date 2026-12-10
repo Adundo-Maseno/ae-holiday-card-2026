@@ -353,11 +353,11 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
       </div>
       <div class="field">
         <label for="f-greeting">Greeting Message (Separate paragraphs with blank lines)</label>
-        <textarea id="f-greeting" rows="8">Warm Christmas Greetings from Agri Experience Limited!
+        <textarea id="f-greeting" rows="8">Christmas Greetings from Agri Experience Limited!
 
 As the year comes to a close, we want to thank you sincerely for your trust, friendship, and partnership. We truly value the journey we have shared and the relationships we continue to build.
 
-May this festive season bring you and your loved ones joy, peace, laughter, and precious moments together. We wish you a wonderful Christmas and a New Year filled with happiness, good health, and new opportunities.
+May this festive season bring you and your loved ones joy, peace, laughter, and precious moments together.
 
 We look forward to another year of growing together and making every season count!</textarea>
       </div>
@@ -368,11 +368,11 @@ We look forward to another year of growing together and making every season coun
       <div class="grid-2">
         <div class="field">
           <label for="f-sender-name">Sender Name</label>
-          <input id="f-sender-name" type="text" value="Mulemia Maina" />
+          <input id="f-sender-name" type="text" value="Agri Experience Family" />
         </div>
         <div class="field">
           <label for="f-sender-role">Sender Role / Title</label>
-          <input id="f-sender-role" type="text" value="Managing Director" />
+          <input id="f-sender-role" type="text" value="" />
         </div>
       </div>
 
@@ -464,10 +464,10 @@ We look forward to another year of growing together and making every season coun
           const isLast = idx === paras.length - 1;
           if (isLead) {
             const cls = isInline ? "" : ' class="greeting-lead"';
-            return `<p${cls} style="margin: 0 0 7px 0; font-family: ${fontStack}; font-size: 13px; line-height: 18px; font-weight: 700; color: #144B66; text-align: center;">${escHtml(p)}</p>`;
+            return `<p${cls} style="margin: 0 0 9px 0; font-family: ${fontStack}; font-size: 13px; line-height: 18px; font-weight: 700; color: #144B66; text-align: center;">${escHtml(p)}</p>`;
           }
           const cls = isInline ? "" : ' class="greeting-copy"';
-          const mb = isLast ? "12px" : "6px";
+          const mb = isLast ? "14px" : "8px";
           const bodyHtml = escHtml(p)
             .replace(
               /Agri Experience Limited/g,
@@ -748,8 +748,15 @@ We look forward to another year of growing together and making every season coun
         width: 100% !important;
         max-width: 100% !important;
         height: auto !important;
-        padding: 16px 18px 22px 18px !important;
+        padding: 0 !important;
         box-sizing: border-box !important;
+      }
+      .snowy-inner-table {
+        height: auto !important;
+      }
+      .snowy-inner-pad {
+        height: auto !important;
+        padding: 16px 18px 22px 18px !important;
       }
       .header-logo-cell img {
         width: 78px !important;
@@ -793,7 +800,7 @@ We look forward to another year of growing together and making every season coun
         rows.push(`<tr><td align="center" style="font-family: ${fontStack}; font-size: 11.5px; line-height: 16px; font-style: italic; font-weight: 400; color: #2A7A3B; text-align: center;">${escHtml(signoff)}</td></tr>`);
       }
       if (senderName) {
-        rows.push(`<tr><td align="center" style="padding-top: 2px; font-family: ${fontStack}; font-size: 14px; line-height: 18px; font-weight: 700; color: #144B66; text-align: center;">${escHtml(senderName)}</td></tr>`);
+        rows.push(`<tr><td align="center" style="padding-top: 3px; font-family: ${fontStack}; font-size: 14px; line-height: 18px; font-weight: 700; color: #144B66; text-align: center;">${escHtml(senderName)}</td></tr>`);
       }
       if (senderRole) {
         rows.push(`<tr><td align="center" style="font-family: ${fontStack}; font-size: 11px; line-height: 15px; font-weight: 600; color: #2078A0; text-align: center;">${escHtml(senderRole)}</td></tr>`);
@@ -815,7 +822,7 @@ We look forward to another year of growing together and making every season coun
       const siteHref = /^https?:\/\//i.test(rawSite) ? rawSite : "https://" + rawSite;
       return `
   <div style="display: none; font-size: 1px; line-height: 1px; max-height: 0px; max-width: 0px; opacity: 0; overflow: hidden; mso-hide: all; font-family: 'Plus Jakarta Sans', 'Segoe UI', Arial, sans-serif;">
-    Warm Christmas Greetings from Agri Experience Limited! (${escHtml(preheaderTitle)}) Wishing you a wonderful Christmas and a joyful New Year.
+    Christmas Greetings from Agri Experience Limited! (${escHtml(preheaderTitle)}) May this festive season bring you and your loved ones joy, peace, laughter, and precious moments together.
     &zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;
   </div>
   <div role="main">
@@ -852,9 +859,9 @@ We look forward to another year of growing together and making every season coun
                   <v:fill type="frame" src="${escHtml(assets.snowyBg)}" color="#FAFAFA" />
                   <v:textbox style="mso-fit-shape-to-text:true" inset="0px,0px,0px,0px">
                 <![endif]-->
-                <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%">
-                  <tr>
-                    <td style="padding: 0; margin: 0; line-height: 0; font-size: 0;">
+                <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" height="360" class="snowy-inner-table" style="width: 100%; height: 360px;">
+                  <tr height="3">
+                    <td height="3" style="height: 3px; padding: 0; margin: 0; line-height: 0; font-size: 0;">
                       <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" style="width: 100%;">
                         <tr>
                           <td width="50%" height="3" bgcolor="#48A858" style="width: 50%; height: 3px; background-color: #48A858; line-height: 0; font-size: 0;">&nbsp;</td>
@@ -864,7 +871,7 @@ We look forward to another year of growing together and making every season coun
                     </td>
                   </tr>
                   <tr>
-                    <td align="center" style="padding: 15px 18px 16px 18px;">
+                    <td align="center" valign="middle" height="357" class="snowy-inner-pad" style="height: 357px; padding: 16px 20px 18px 20px; vertical-align: middle;">
                       <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%">
 
                   <tr>
@@ -893,7 +900,7 @@ We look forward to another year of growing together and making every season coun
                   <tr>
                     <td align="center" class="greeting-cell anim-message" style="padding: 0 2px;">
                       ${formatGreetingParagraphs(data.greeting, false)}
-                      <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="68" style="width: 68px; margin: 0 auto 12px auto;">
+                      <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="68" style="width: 68px; margin: 0 auto 14px auto;">
                         <tr>
                           <td width="34" height="2" bgcolor="#48A858" style="width: 34px; height: 2px; background-color: #48A858; line-height: 0; font-size: 0;">&nbsp;</td>
                           <td width="34" height="2" bgcolor="#2078A0" style="width: 34px; height: 2px; background-color: #2078A0; line-height: 0; font-size: 0;">&nbsp;</td>
@@ -936,9 +943,9 @@ ${buildSignatureBlock(data, false)}
       <img src="${escHtml(assets.garlandMain)}" width="99" height="360" alt="Festive evergreen pine garland with pinecones, red berries, glittering silver baubles, and glossy crimson ornaments" style="width: 99px; height: 360px; display: block; border: 0;" />
     </td>
     <td width="501" height="360" valign="top" align="center" bgcolor="#FAFAFA" background="${escHtml(assets.snowyBg)}" style="width: 501px; height: 360px; padding: 0; background-color: #FAFAFA; background-image: url('${escCssUrl(assets.snowyBg)}'); background-size: cover; background-position: right top; background-repeat: no-repeat; box-sizing: border-box;">
-      <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%">
-        <tr>
-          <td style="padding: 0; margin: 0; line-height: 0; font-size: 0;">
+      <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" height="360" style="width: 100%; height: 360px;">
+        <tr height="3">
+          <td height="3" style="height: 3px; padding: 0; margin: 0; line-height: 0; font-size: 0;">
             <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" style="width: 100%;">
               <tr>
                 <td width="50%" height="3" bgcolor="#48A858" style="width: 50%; height: 3px; background-color: #48A858; line-height: 0; font-size: 0;">&nbsp;</td>
@@ -948,7 +955,7 @@ ${buildSignatureBlock(data, false)}
           </td>
         </tr>
         <tr>
-          <td align="center" style="padding: 15px 18px 16px 18px;">
+          <td align="center" valign="middle" height="357" style="height: 357px; padding: 16px 20px 18px 20px; vertical-align: middle;">
             <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%">
         <tr>
           <td align="center" style="padding: 0 0 10px 0;">
@@ -975,7 +982,7 @@ ${buildSignatureBlock(data, false)}
         <tr>
           <td align="center" style="padding: 0 2px;">
             ${formatGreetingParagraphs(data.greeting, true)}
-            <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="68" style="width: 68px; margin: 0 auto 12px auto;">
+            <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="68" style="width: 68px; margin: 0 auto 14px auto;">
               <tr>
                 <td width="34" height="2" bgcolor="#48A858" style="width: 34px; height: 2px; background-color: #48A858; line-height: 0; font-size: 0;">&nbsp;</td>
                 <td width="34" height="2" bgcolor="#2078A0" style="width: 34px; height: 2px; background-color: #2078A0; line-height: 0; font-size: 0;">&nbsp;</td>
