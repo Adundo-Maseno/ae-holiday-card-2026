@@ -232,12 +232,19 @@
         height: auto !important;
         padding: 16px 18px 22px 18px !important;
       }
+      .closing-row-pad {
+        padding: 0 !important;
+      }
       .closing-sig-cell,
       .closing-box-cell {
         display: block !important;
         width: 100% !important;
         text-align: center !important;
         padding: 0 !important;
+      }
+      .closing-sig-inner {
+        border-left: 0 !important;
+        padding-left: 0 !important;
       }
       .closing-sig-cell td {
         text-align: center !important;
@@ -363,29 +370,35 @@
                         </tr>
 
                         <tr>
-                          <td align="center" style="padding: 0;">
+                          <td align="center" class="closing-row-pad" style="padding: 0 14px;">
                             <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%">
                               <tr>
                                 <td valign="middle" align="left" class="closing-sig-cell anim-signature" style="padding: 0 10px 0 0; vertical-align: middle;">
                                   <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%">
                                     <tr>
-                                      <td align="left" style="font-family: 'Plus Jakarta Sans', 'Segoe UI', Arial, Helvetica, sans-serif; font-size: 11.5px; line-height: 15px; font-style: italic; font-weight: 400; color: #2A7A3B; text-align: left;">
-                                        With warmest wishes,
-                                      </td>
-                                    </tr>
-                                    <tr>
-                                      <td align="left" style="padding-top: 2px; font-family: 'Plus Jakarta Sans', 'Segoe UI', Arial, Helvetica, sans-serif; font-size: 13.5px; line-height: 18px; font-weight: 700; color: #144B66; text-align: left;">
-                                        Agri Experience Family
+                                      <td align="left" class="closing-sig-inner" style="border-left: 2.5px solid #48A858; padding: 1px 0 1px 10px;">
+                                        <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%">
+                                          <tr>
+                                            <td align="left" style="font-family: 'Plus Jakarta Sans', 'Segoe UI', Arial, Helvetica, sans-serif; font-size: 11.5px; line-height: 15px; font-style: italic; font-weight: 400; color: #2A7A3B; text-align: left;">
+                                              With warmest wishes,
+                                            </td>
+                                          </tr>
+                                          <tr>
+                                            <td align="left" style="padding-top: 2px; font-family: 'Plus Jakarta Sans', 'Segoe UI', Arial, Helvetica, sans-serif; font-size: 13.5px; line-height: 18px; font-weight: 700; color: #144B66; text-align: left;">
+                                              Agri Experience Family
+                                            </td>
+                                          </tr>
+                                        </table>
                                       </td>
                                     </tr>
                                   </table>
                                 </td>
                                 <td valign="middle" align="right" class="closing-box-cell anim-signature" style="padding: 0; vertical-align: middle;">
-                                  <table role="presentation" cellpadding="0" cellspacing="0" border="0" bgcolor="#144B66" class="closure-box" style="margin-left: auto; background-color: #144B66; background-image: linear-gradient(135deg, #2A7A3B 0%, #144B66 100%); border: 1px solid #2078A0; border-radius: 12px; box-shadow: 0 6px 14px rgba(20, 75, 102, 0.16);">
+                                  <table role="presentation" cellpadding="0" cellspacing="0" border="0" class="closure-box" style="margin-left: auto; border-collapse: separate; border-spacing: 0;">
                                     <tr>
-                                      <td align="center" style="padding: 7px 14px; text-align: center;">
-                                        <p style="margin: 0 0 2px 0; font-family: 'Satisfy', 'Brush Script MT', 'Segoe Script', Georgia, cursive; font-size: 14px; line-height: 17px; font-weight: 400; color: #FFFFFF; text-align: center;">
-                                          Our offices will be closed:
+                                      <td align="center" bgcolor="#144B66" style="background-color: #144B66; background-image: linear-gradient(135deg, #2A7A3B 0%, #144B66 100%); border: 1px solid #2078A0; border-radius: 12px; box-shadow: 0 6px 14px rgba(20, 75, 102, 0.16); padding: 8px 15px; text-align: center;">
+                                        <p style="margin: 0 0 3px 0; font-family: 'Plus Jakarta Sans', 'Segoe UI', Arial, Helvetica, sans-serif; font-size: 10px; line-height: 14px; font-weight: 600; letter-spacing: 0.7px; text-transform: uppercase; color: #FFFFFF; text-align: center;">
+                                          Our offices will be closed
                                         </p>
                                         <p style="margin: 0; font-family: 'Plus Jakarta Sans', 'Segoe UI', Arial, Helvetica, sans-serif; font-size: 12px; line-height: 16px; font-weight: 700; color: #FFFFFF; letter-spacing: 0.2px; white-space: nowrap; text-align: center;">
                                           Dec 21, 2026 &ndash; Jan 6, 2027

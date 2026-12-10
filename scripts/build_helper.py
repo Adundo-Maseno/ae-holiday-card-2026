@@ -380,7 +380,7 @@ We look forward to another year of growing together and making every season coun
       <div class="grid-2">
         <div class="field">
           <label for="f-closure-label">Closure Heading</label>
-          <input id="f-closure-label" type="text" value="Our offices will be closed:" />
+          <input id="f-closure-label" type="text" value="Our offices will be closed" />
         </div>
         <div class="field">
           <label for="f-closure-dates">Closure Dates</label>
@@ -772,12 +772,19 @@ We look forward to another year of growing together and making every season coun
         height: auto !important;
         padding: 16px 18px 22px 18px !important;
       }
+      .closing-row-pad {
+        padding: 0 !important;
+      }
       .closing-sig-cell,
       .closing-box-cell {
         display: block !important;
         width: 100% !important;
         text-align: center !important;
         padding: 0 !important;
+      }
+      .closing-sig-inner {
+        border-left: 0 !important;
+        padding-left: 0 !important;
       }
       .closing-sig-cell td {
         text-align: center !important;
@@ -827,9 +834,6 @@ We look forward to another year of growing together and making every season coun
       const fontStack = isInline
         ? "'Segoe UI', Arial, Helvetica, sans-serif"
         : "'Plus Jakarta Sans', 'Segoe UI', Arial, Helvetica, sans-serif";
-      const scriptStack = isInline
-        ? "'Segoe Script', 'Brush Script MT', Georgia, serif"
-        : "'Satisfy', 'Brush Script MT', 'Segoe Script', Georgia, cursive";
       const sigAlign = hasClosure ? "left" : "center";
 
       const sigRows = [];
@@ -844,29 +848,41 @@ We look forward to another year of growing together and making every season coun
       }
 
       const animClass = isInline ? "" : " anim-signature";
+      const rowPadClass = isInline ? "" : ' class="closing-row-pad"';
       const sigCellClass = isInline ? "" : ` class="closing-sig-cell${animClass}"`;
+      const sigInnerClass = isInline ? "" : ' class="closing-sig-inner"';
       const boxCellClass = isInline ? "" : ` class="closing-box-cell${animClass}"`;
       const boxClass = isInline ? "" : ' class="closure-box"';
 
+      const sigContent = hasClosure
+        ? `<table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%">
+                                    <tr>
+                                      <td align="left"${sigInnerClass} style="border-left: 2.5px solid #48A858; padding: 1px 0 1px 10px;">
+                                        <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%">
+                                          ${sigRows.join("\n                                          ")}
+                                        </table>
+                                      </td>
+                                    </tr>
+                                  </table>`
+        : `<table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%">
+                                    ${sigRows.join("\n                                    ")}
+                                  </table>`;
+
       const sigCell = hasSig
         ? `<td valign="middle" align="${sigAlign}"${sigCellClass} style="padding: ${hasClosure ? "0 10px 0 0" : "0"}; vertical-align: middle;">
-                                  <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%">
-                                    ${sigRows.join("\n                                    ")}
-                                  </table>
+                                  ${sigContent}
                                 </td>`
         : "";
 
-      const labelStyle = isInline
-        ? `margin: 0 0 2px 0; font-family: ${scriptStack}; font-size: 12.5px; line-height: 16px; font-style: italic; font-weight: 400; color: #FFFFFF; text-align: center;`
-        : `margin: 0 0 2px 0; font-family: ${scriptStack}; font-size: 14px; line-height: 17px; font-weight: 400; color: #FFFFFF; text-align: center;`;
+      const labelStyle = `margin: 0 0 3px 0; font-family: ${fontStack}; font-size: 10px; line-height: 14px; font-weight: 600; letter-spacing: 0.7px; text-transform: uppercase; color: #FFFFFF; text-align: center;`;
 
       const boxAlign = hasSig ? "right" : "center";
       const boxMargin = hasSig ? "margin-left: auto;" : "margin: 0 auto;";
       const boxCell = hasClosure
         ? `<td valign="middle" align="${boxAlign}"${boxCellClass} style="padding: 0; vertical-align: middle;">
-                                  <table role="presentation" cellpadding="0" cellspacing="0" border="0" bgcolor="#144B66"${boxClass} style="${boxMargin} background-color: #144B66; background-image: linear-gradient(135deg, #2A7A3B 0%, #144B66 100%); border: 1px solid #2078A0; border-radius: 12px; box-shadow: 0 6px 14px rgba(20, 75, 102, 0.16);">
+                                  <table role="presentation" cellpadding="0" cellspacing="0" border="0"${boxClass} style="${boxMargin} border-collapse: separate; border-spacing: 0;">
                                     <tr>
-                                      <td align="center" style="padding: 7px 14px; text-align: center;">
+                                      <td align="center" bgcolor="#144B66" style="background-color: #144B66; background-image: linear-gradient(135deg, #2A7A3B 0%, #144B66 100%); border: 1px solid #2078A0; border-radius: 12px; box-shadow: 0 6px 14px rgba(20, 75, 102, 0.16); padding: 8px 15px; text-align: center;">
                                         ${closureLabel ? `<p style="${labelStyle}">${escHtml(closureLabel)}</p>` : ""}
                                         ${closureDates ? `<p style="margin: 0; font-family: ${fontStack}; font-size: 12px; line-height: 16px; font-weight: 700; color: #FFFFFF; letter-spacing: 0.2px; white-space: nowrap; text-align: center;">${escHtml(closureDates)}</p>` : ""}
                                       </td>
@@ -877,7 +893,7 @@ We look forward to another year of growing together and making every season coun
 
       return `
                         <tr>
-                          <td align="center" style="padding: 0;">
+                          <td align="center"${rowPadClass} style="padding: ${hasSig && hasClosure ? "0 14px" : "0"};">
                             <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%">
                               <tr>
                                 ${sigCell}
