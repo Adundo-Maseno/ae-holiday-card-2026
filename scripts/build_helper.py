@@ -871,7 +871,7 @@ We look forward to another year of growing together and making every season coun
                     </td>
                   </tr>
                   <tr>
-                    <td align="center" valign="middle" height="357" class="snowy-inner-pad" style="height: 357px; padding: 16px 20px 18px 20px; vertical-align: middle;">
+                    <td align="center" valign="middle" height="357" class="snowy-inner-pad" style="height: 357px; padding: 0 20px; vertical-align: middle;">
                       <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%">
 
                   <tr>
@@ -955,7 +955,7 @@ ${buildSignatureBlock(data, false)}
           </td>
         </tr>
         <tr>
-          <td align="center" valign="middle" height="357" style="height: 357px; padding: 16px 20px 18px 20px; vertical-align: middle;">
+          <td align="center" valign="middle" height="357" style="height: 357px; padding: 0 20px; vertical-align: middle;">
             <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%">
         <tr>
           <td align="center" style="padding: 0 0 10px 0;">
