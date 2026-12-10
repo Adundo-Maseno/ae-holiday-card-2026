@@ -127,12 +127,14 @@ def main() -> int:
         ".nojekyll",
         ".gitignore",
         "index.html",
+        "variant-top-logo.html",
         "assets/left-garland-static.png",
         "assets/left-garland-animated.gif",
         "assets/top-garland-mobile.png",
         "assets/snowy-wood-bg.png",
         "assets/agri-experience-logo.png",
         "email-template.html",
+        "email-template-top-logo.html",
         "preview-and-copy.html",
         "scripts/build_reference_assets.ps1",
         "scripts/build_helper.py",
@@ -206,9 +208,25 @@ def main() -> int:
         assert (ROOT / "assets" / local_name).exists(), f"Hosted asset does not exist locally: assets/{local_name}"
     print(f"OK email HTML structure: 0 scripts, {parser.tables}/{parser.tables} presentation tables, 3 valid HTTPS imgs")
 
-    # Verify index.html uses local relative assets and zero scripts
+    # Verify index.html & variant-top-logo.html use local relative assets and zero scripts
     index_html = (ROOT / "index.html").read_text(encoding="utf-8")
+    variant_top_html = (ROOT / "variant-top-logo.html").read_text(encoding="utf-8")
+    email_top_html = (ROOT / "email-template-top-logo.html").read_text(encoding="utf-8")
+    top_parser = EmailHTMLChecker()
+    top_parser.feed(email_top_html)
+    assert top_parser.scripts == 0, "email-template-top-logo.html must contain 0 <script> tags"
+    assert top_parser.tables > 0 and top_parser.tables == top_parser.presentation_tables, (
+        f"email-template-top-logo.html tables must all have role='presentation' ({top_parser.presentation_tables}/{top_parser.tables})"
+    )
+    assert len(top_parser.imgs) == 3, f"email-template-top-logo.html expected 3 <img> tags, found {len(top_parser.imgs)}"
+    assert "header-logo-cell" in email_top_html and "header-logo-cell" in variant_top_html, (
+        "Top-logo variant missing header-logo-cell before Happy HOLIDAYS"
+    )
+    assert "Christmas" not in email_top_html and "Christmas" not in variant_top_html, (
+        "Stale 'Christmas' found in top-logo variant"
+    )
     assert "<script" not in index_html.lower(), "index.html must contain 0 <script> tags"
+    assert "<script" not in variant_top_html.lower(), "variant-top-logo.html must contain 0 <script> tags"
     for local_asset in [
         "assets/top-garland-mobile.png",
         "assets/left-garland-static.png",
@@ -342,6 +360,7 @@ def main() -> int:
         "f-sender-role",
         "f-closure-label",
         "f-closure-dates",
+        "f-logo-pos",
         "f-website-url",
         "f-base-url",
         "Desktop Email (600px)",

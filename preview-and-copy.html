@@ -94,7 +94,7 @@
       margin-bottom: 4px;
       color: var(--ink);
     }
-    .field input, .field textarea {
+    .field input, .field textarea, .field select {
       width: 100%;
       min-height: 44px;
       padding: 10px 12px;
@@ -110,7 +110,7 @@
       color: #4b6358;
       opacity: 1;
     }
-    .field input:focus-visible, .field textarea:focus-visible {
+    .field input:focus-visible, .field textarea:focus-visible, .field select:focus-visible {
       outline: 2px solid var(--teal);
       outline-offset: 2px;
       border-color: var(--teal);
@@ -369,7 +369,14 @@ We look forward to another year of growing together and making every season coun
         </div>
       </div>
 
-      <h2 class="section-title">Logo Link &amp; Hosted Assets</h2>
+      <h2 class="section-title">Logo Placement &amp; Hosted Assets</h2>
+      <div class="field">
+        <label for="f-logo-pos">Card Layout Variant</label>
+        <select id="f-logo-pos">
+          <option value="bottom" selected>Logo at Bottom (Default)</option>
+          <option value="top">Logo Before Happy Holidays</option>
+        </select>
+      </div>
       <div class="field">
         <label for="f-website-url">Website URL (opens when clicking logo)</label>
         <input id="f-website-url" type="url" value="https://www.agri-experience.com" />
@@ -486,6 +493,7 @@ We look forward to another year of growing together and making every season coun
         senderRole: val("f-sender-role"),
         closureLabel: val("f-closure-label"),
         closureDates: val("f-closure-dates"),
+        logoPos: val("f-logo-pos") || "bottom",
         websiteUrl: val("f-website-url") || "https://www.agri-experience.com",
         baseUrl: val("f-base-url").replace(/\/+$/, "")
       };
@@ -756,6 +764,13 @@ We look forward to another year of growing together and making every season coun
       .closing-row-pad {
         padding: 0 !important;
       }
+      .header-logo-cell img {
+        width: 76px !important;
+        height: auto !important;
+      }
+      .header-sep-cell {
+        padding: 0 9px !important;
+      }
       .closing-sig-cell,
       .closing-box-cell {
         display: block !important;
@@ -889,6 +904,47 @@ We look forward to another year of growing together and making every season coun
       const preheaderTitle = (data.titleLine1 + " " + data.titleLine2).trim();
       const rawSite = (data.websiteUrl || "https://www.agri-experience.com").trim();
       const siteHref = /^https?:\/\//i.test(rawSite) ? rawSite : "https://" + rawSite;
+      const isTopLogo = data.logoPos === "top";
+      const headerRow = isTopLogo
+        ? `                  <tr>
+                    <td align="center" style="padding: 0 0 10px 0;">
+                      <table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin: 0 auto;">
+                        <tr>
+                          <td valign="middle" align="left" class="header-logo-cell anim-logo" style="padding: 0;">
+                            <a href="${escHtml(siteHref)}" target="_blank" rel="noopener noreferrer" aria-label="Visit Agri Experience Limited website" class="logo-link" style="display: inline-block; text-decoration: none; border: 0;">
+                              <img src="${escHtml(assets.logo)}" width="90" height="49" alt="Agri Experience Limited — making every season count" class="brand-logo" style="width: 90px; height: 49px; display: block; border: 0; color: #338140; font-family: Georgia, 'Times New Roman', serif; font-size: 12px; font-weight: bold;" />
+                            </a>
+                          </td>
+                          <td valign="middle" align="center" class="header-sep-cell" style="padding: 0 14px;">
+                            <div style="width: 1px; height: 28px; background-color: rgba(45, 131, 169, 0.28); font-size: 0; line-height: 0;">&nbsp;</div>
+                          </td>
+                          <td valign="middle" align="left" class="header-title-cell anim-title" style="padding: 2px 0 0 0;">
+                            <h1 style="margin: 0; padding: 0; text-align: left; font-weight: normal; white-space: nowrap;">
+                              <span class="happy-script" style="font-family: 'Satisfy', 'Brush Script MT', 'Segoe Script', Georgia, cursive; font-size: 35px; line-height: 39px; font-weight: 400; color: #3B8D47; display: inline-block; vertical-align: baseline; margin-right: 6px;">${escHtml(data.titleLine1)}</span>
+                              <span class="holidays-display" style="font-family: 'Montserrat', 'Arial Black', Impact, 'Segoe UI', sans-serif; font-size: 24px; line-height: 28px; font-weight: 900; color: #2D83A9; letter-spacing: 0.5px; display: inline-block; vertical-align: baseline;">${escHtml(data.titleLine2)}</span>
+                            </h1>
+                          </td>
+                        </tr>
+                      </table>
+                    </td>
+                  </tr>`
+        : `                  <tr>
+                    <td align="center" class="header-title-cell anim-title" style="padding: 0 0 7px 0;">
+                      <h1 style="margin: 0; padding: 0; text-align: center; font-weight: normal; white-space: nowrap;">
+                        <span class="happy-script" style="font-family: 'Satisfy', 'Brush Script MT', 'Segoe Script', Georgia, cursive; font-size: 35px; line-height: 39px; font-weight: 400; color: #3B8D47; display: inline-block; vertical-align: baseline; margin-right: 6px;">${escHtml(data.titleLine1)}</span>
+                        <span class="holidays-display" style="font-family: 'Montserrat', 'Arial Black', Impact, 'Segoe UI', sans-serif; font-size: 24px; line-height: 28px; font-weight: 900; color: #2D83A9; letter-spacing: 0.5px; display: inline-block; vertical-align: baseline;">${escHtml(data.titleLine2)}</span>
+                      </h1>
+                    </td>
+                  </tr>`;
+      const footerLogoRow = isTopLogo
+        ? ""
+        : `                  <tr>
+                    <td align="center" class="footer-logo-cell anim-logo" style="padding: 8px 0 0 0;">
+                      <a href="${escHtml(siteHref)}" target="_blank" rel="noopener noreferrer" aria-label="Visit Agri Experience Limited website" class="logo-link" style="display: inline-block; text-decoration: none; border: 0;">
+                        <img src="${escHtml(assets.logo)}" width="84" height="46" alt="Agri Experience Limited — making every season count" class="brand-logo" style="width: 84px; height: 46px; display: block; border: 0; color: #338140; font-family: Georgia, 'Times New Roman', serif; font-size: 12px; font-weight: bold;" />
+                      </a>
+                    </td>
+                  </tr>`;
       return `
   <div style="display: none; font-size: 1px; line-height: 1px; max-height: 0px; max-width: 0px; opacity: 0; overflow: hidden; mso-hide: all; font-family: 'Plus Jakarta Sans', 'Segoe UI', Arial, sans-serif;">
     Greetings from Agri Experience Limited! (${escHtml(preheaderTitle)}) May this festive season bring you and your loved ones joy, peace, laughter, and precious moments together.
@@ -943,19 +999,12 @@ We look forward to another year of growing together and making every season coun
                     <td align="center" valign="middle" height="357" class="snowy-inner-pad" style="height: 357px; padding: 0 20px; vertical-align: middle;">
                       <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%">
 
-                  <tr>
-                    <td align="center" class="header-title-cell anim-title" style="padding: 0 0 7px 0;">
-                      <h1 style="margin: 0; padding: 0; text-align: center; font-weight: normal; white-space: nowrap;">
-                        <span class="happy-script" style="font-family: 'Satisfy', 'Brush Script MT', 'Segoe Script', Georgia, cursive; font-size: 35px; line-height: 39px; font-weight: 400; color: #3B8D47; display: inline-block; vertical-align: baseline; margin-right: 6px;">${escHtml(data.titleLine1)}</span>
-                        <span class="holidays-display" style="font-family: 'Montserrat', 'Arial Black', Impact, 'Segoe UI', sans-serif; font-size: 24px; line-height: 28px; font-weight: 900; color: #2D83A9; letter-spacing: 0.5px; display: inline-block; vertical-align: baseline;">${escHtml(data.titleLine2)}</span>
-                      </h1>
-                    </td>
-                  </tr>
+${headerRow}
 
                   <tr>
                     <td align="center" class="greeting-cell anim-message" style="padding: 0 2px;">
                       ${formatGreetingParagraphs(data.greeting, false)}
-                      <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="68" style="width: 68px; margin: 0 auto 10px auto;">
+                      <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="68" style="width: 68px; margin: 0 auto ${isTopLogo ? "12px" : "10px"} auto;">
                         <tr>
                           <td width="34" height="2" bgcolor="#4FA85B" style="width: 34px; height: 2px; background-color: #4FA85B; line-height: 0; font-size: 0;">&nbsp;</td>
                           <td width="34" height="2" bgcolor="#2D83A9" style="width: 34px; height: 2px; background-color: #2D83A9; line-height: 0; font-size: 0;">&nbsp;</td>
@@ -964,13 +1013,7 @@ We look forward to another year of growing together and making every season coun
                     </td>
                   </tr>
 ${buildClosingRow(data, false)}
-                  <tr>
-                    <td align="center" class="footer-logo-cell anim-logo" style="padding: 8px 0 0 0;">
-                      <a href="${escHtml(siteHref)}" target="_blank" rel="noopener noreferrer" aria-label="Visit Agri Experience Limited website" class="logo-link" style="display: inline-block; text-decoration: none; border: 0;">
-                        <img src="${escHtml(assets.logo)}" width="84" height="46" alt="Agri Experience Limited — making every season count" class="brand-logo" style="width: 84px; height: 46px; display: block; border: 0; color: #338140; font-family: Georgia, 'Times New Roman', serif; font-size: 12px; font-weight: bold;" />
-                      </a>
-                    </td>
-                  </tr>
+${footerLogoRow}
 
                       </table>
                     </td>
@@ -999,6 +1042,47 @@ ${buildClosingRow(data, false)}
     function buildCardOnlyCopyHtml(data, assets) {
       const rawSite = (data.websiteUrl || "https://www.agri-experience.com").trim();
       const siteHref = /^https?:\/\//i.test(rawSite) ? rawSite : "https://" + rawSite;
+      const isTopLogo = data.logoPos === "top";
+      const headerRow = isTopLogo
+        ? `        <tr>
+          <td align="center" style="padding: 0 0 10px 0;">
+            <table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin: 0 auto;">
+              <tr>
+                <td valign="middle" align="left" style="padding: 0;">
+                  <a href="${escHtml(siteHref)}" target="_blank" rel="noopener noreferrer" aria-label="Visit Agri Experience Limited website" style="display: inline-block; text-decoration: none; border: 0;">
+                    <img src="${escHtml(assets.logo)}" width="90" height="49" alt="Agri Experience Limited — making every season count" style="width: 90px; height: 49px; display: block; border: 0;" />
+                  </a>
+                </td>
+                <td valign="middle" align="center" style="padding: 0 14px;">
+                  <div style="width: 1px; height: 28px; background-color: rgba(45, 131, 169, 0.28); font-size: 0; line-height: 0;">&nbsp;</div>
+                </td>
+                <td valign="middle" align="left" style="padding: 2px 0 0 0;">
+                  <div style="margin: 0; padding: 0; text-align: left; white-space: nowrap;">
+                    <span style="font-family: 'Brush Script MT', 'Segoe Script', Georgia, cursive; font-size: 33px; line-height: 37px; font-weight: 400; color: #3B8D47; display: inline-block; vertical-align: baseline; margin-right: 6px;">${escHtml(data.titleLine1)}</span>
+                    <span style="font-family: 'Arial Black', Impact, 'Segoe UI', sans-serif; font-size: 23px; line-height: 27px; font-weight: 900; color: #2D83A9; letter-spacing: 0.5px; display: inline-block; vertical-align: baseline;">${escHtml(data.titleLine2)}</span>
+                  </div>
+                </td>
+              </tr>
+            </table>
+          </td>
+        </tr>`
+        : `        <tr>
+          <td align="center" style="padding: 0 0 7px 0;">
+            <div style="margin: 0; padding: 0; text-align: center; white-space: nowrap;">
+              <span style="font-family: 'Brush Script MT', 'Segoe Script', Georgia, cursive; font-size: 33px; line-height: 37px; font-weight: 400; color: #3B8D47; display: inline-block; vertical-align: baseline; margin-right: 6px;">${escHtml(data.titleLine1)}</span>
+              <span style="font-family: 'Arial Black', Impact, 'Segoe UI', sans-serif; font-size: 23px; line-height: 27px; font-weight: 900; color: #2D83A9; letter-spacing: 0.5px; display: inline-block; vertical-align: baseline;">${escHtml(data.titleLine2)}</span>
+            </div>
+          </td>
+        </tr>`;
+      const footerLogoRow = isTopLogo
+        ? ""
+        : `        <tr>
+          <td align="center" style="padding: 8px 0 0 0;">
+            <a href="${escHtml(siteHref)}" target="_blank" rel="noopener noreferrer" aria-label="Visit Agri Experience Limited website" style="display: inline-block; text-decoration: none; border: 0;">
+              <img src="${escHtml(assets.logo)}" width="84" height="46" alt="Agri Experience Limited — making every season count" style="width: 84px; height: 46px; display: block; border: 0;" />
+            </a>
+          </td>
+        </tr>`;
       return `<table role="presentation" cellpadding="0" cellspacing="0" border="0" width="600" bgcolor="#FAFAFA" style="width: 600px; max-width: 100%; background-color: #FAFAFA; border: 1px solid #C2DFC8; border-radius: 22px; overflow: hidden; border-collapse: separate;">
   <tr>
     <td width="99" valign="top" align="left" bgcolor="#FAFAFA" style="width: 99px; min-width: 99px; max-width: 99px; padding: 0; margin: 0; font-size: 0; line-height: 0; background-color: #FAFAFA;">
@@ -1019,18 +1103,11 @@ ${buildClosingRow(data, false)}
         <tr>
           <td align="center" valign="middle" height="357" style="height: 357px; padding: 0 20px; vertical-align: middle;">
             <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%">
-        <tr>
-          <td align="center" style="padding: 0 0 7px 0;">
-            <div style="margin: 0; padding: 0; text-align: center; white-space: nowrap;">
-              <span style="font-family: 'Brush Script MT', 'Segoe Script', Georgia, cursive; font-size: 33px; line-height: 37px; font-weight: 400; color: #3B8D47; display: inline-block; vertical-align: baseline; margin-right: 6px;">${escHtml(data.titleLine1)}</span>
-              <span style="font-family: 'Arial Black', Impact, 'Segoe UI', sans-serif; font-size: 23px; line-height: 27px; font-weight: 900; color: #2D83A9; letter-spacing: 0.5px; display: inline-block; vertical-align: baseline;">${escHtml(data.titleLine2)}</span>
-            </div>
-          </td>
-        </tr>
+${headerRow}
         <tr>
           <td align="center" style="padding: 0 2px;">
             ${formatGreetingParagraphs(data.greeting, true)}
-            <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="68" style="width: 68px; margin: 0 auto 10px auto;">
+            <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="68" style="width: 68px; margin: 0 auto ${isTopLogo ? "12px" : "10px"} auto;">
               <tr>
                 <td width="34" height="2" bgcolor="#4FA85B" style="width: 34px; height: 2px; background-color: #4FA85B; line-height: 0; font-size: 0;">&nbsp;</td>
                 <td width="34" height="2" bgcolor="#2D83A9" style="width: 34px; height: 2px; background-color: #2D83A9; line-height: 0; font-size: 0;">&nbsp;</td>
@@ -1039,13 +1116,7 @@ ${buildClosingRow(data, false)}
           </td>
         </tr>
 ${buildClosingRow(data, true)}
-        <tr>
-          <td align="center" style="padding: 8px 0 0 0;">
-            <a href="${escHtml(siteHref)}" target="_blank" rel="noopener noreferrer" aria-label="Visit Agri Experience Limited website" style="display: inline-block; text-decoration: none; border: 0;">
-              <img src="${escHtml(assets.logo)}" width="84" height="46" alt="Agri Experience Limited — making every season count" style="width: 84px; height: 46px; display: block; border: 0;" />
-            </a>
-          </td>
-        </tr>
+${footerLogoRow}
             </table>
           </td>
         </tr>
@@ -1134,6 +1205,9 @@ ${buildEmailBodyInner(data, assets)}
 
     document.querySelectorAll("input, textarea").forEach((el) => {
       el.addEventListener("input", updatePreview);
+    });
+    document.querySelectorAll("select").forEach((el) => {
+      el.addEventListener("change", updatePreview);
     });
 
     document.getElementById("btn-pause").addEventListener("click", () => {
@@ -1296,6 +1370,10 @@ ${buildEmailBodyInner(data, assets)}
       setStatus("Downloaded customized standalone email-template.html.");
     });
 
+    const urlVariant = new URLSearchParams(window.location.search).get("variant");
+    if (urlVariant === "top-logo") {
+      document.getElementById("f-logo-pos").value = "top";
+    }
     syncPauseBtn();
     updatePreview();
   </script>
