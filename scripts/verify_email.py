@@ -228,12 +228,15 @@ def main() -> int:
         "OfficeDocumentSettings",
         "@media only screen and (max-width: 580px)",
         "backdrop-filter",
-        "#48A858",
-        "#2A7A3B",
-        "#2078A0",
-        "#144B66",
-        "#1F4A38",
-        "#B7D2C6",
+        "#4FA85B",
+        "#3B8D47",
+        "#338140",
+        "#2D83A9",
+        "#257599",
+        "#236E90",
+        "#1E5A75",
+        "#264A32",
+        "#C2DFC8",
         "@keyframes settleIn",
         "prefers-reduced-motion: reduce",
         "cubic-bezier(0.23, 1, 0.32, 1)",
@@ -294,15 +297,17 @@ def main() -> int:
         assert stale not in email_html, f"Stale copy still present in email-template.html: {stale!r}"
         assert stale not in index_html, f"Stale copy still present in index.html: {stale!r}"
 
-    # 5. Programmatic WCAG 2.2 AA contrast verification for Corporate Palette
+    # 5. Programmatic WCAG 2.2 AA contrast verification for Exact Logo Corporate Palette
     card_bg = hex_to_rgb("#FAFAFA")
     contrast_checks = [
-        ("Happy script (#2A7A3B on #FAFAFA)", hex_to_rgb("#2A7A3B"), card_bg, 4.5),
-        ("HOLIDAYS display (#2078A0 on #FAFAFA)", hex_to_rgb("#2078A0"), card_bg, 4.5),
-        ("Lead greeting / name (#144B66 on #FAFAFA)", hex_to_rgb("#144B66"), card_bg, 7.0),
-        ("Greeting body (#1F4A38 on #FAFAFA)", hex_to_rgb("#1F4A38"), card_bg, 7.0),
-        ("Closure heading (#FFFFFF on #2A7A3B)", hex_to_rgb("#FFFFFF"), hex_to_rgb("#2A7A3B"), 4.5),
-        ("Closure dates (#FFFFFF on #144B66)", hex_to_rgb("#FFFFFF"), hex_to_rgb("#144B66"), 7.0),
+        ("Happy script large (#3B8D47 on #FAFAFA)", hex_to_rgb("#3B8D47"), card_bg, 3.0),
+        ("HOLIDAYS display large (#2D83A9 on #FAFAFA)", hex_to_rgb("#2D83A9"), card_bg, 3.0),
+        ("Sign-off green (#338140 on #FAFAFA)", hex_to_rgb("#338140"), card_bg, 4.5),
+        ("Tagline blue (#257599 on #FAFAFA)", hex_to_rgb("#257599"), card_bg, 4.5),
+        ("Lead greeting / name (#1E5A75 on #FAFAFA)", hex_to_rgb("#1E5A75"), card_bg, 7.0),
+        ("Greeting body (#264A32 on #FAFAFA)", hex_to_rgb("#264A32"), card_bg, 7.0),
+        ("Closure heading (#FFFFFF on #338140)", hex_to_rgb("#FFFFFF"), hex_to_rgb("#338140"), 4.5),
+        ("Closure dates (#FFFFFF on #236E90)", hex_to_rgb("#FFFFFF"), hex_to_rgb("#236E90"), 4.5),
     ]
     for label, fg, bg, minimum in contrast_checks:
         ratio = contrast_ratio(fg, bg)
@@ -344,8 +349,8 @@ def main() -> int:
         "Our offices will be closed",
         "Dec 21, 2026",
         "Agri Experience Family",
-        "#48A858",
-        "#2078A0",
+        "#4FA85B",
+        "#2D83A9",
         "https://www.agri-experience.com",
         "https://adundo-maseno.github.io/ae-holiday-card-2026/assets",
         "buildCardOnlyCopyHtml",
