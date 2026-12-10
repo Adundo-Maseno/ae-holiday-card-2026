@@ -404,12 +404,16 @@ We look forward to another year of growing together and making every season coun
       <div class="toolbar">
         <h2 class="toolbar-left">Live Email Body Preview (Agri Experience Corporate Theme)</h2>
         <div class="toolbar-controls">
-          <button id="btn-pause" class="replay-btn" type="button" aria-pressed="false">Pause Animation</button>
-          <button id="btn-replay" class="replay-btn" type="button">Replay Entrance</button>
+          <div class="toggle-group" role="group" aria-label="Card Variant Toggle">
+            <button id="variant-bottom" class="toggle-btn active" type="button" aria-pressed="true">Variant 1: Logo at Bottom</button>
+            <button id="variant-top" class="toggle-btn" type="button" aria-pressed="false">Variant 2: Logo Before Happy Holidays</button>
+          </div>
           <div class="toggle-group" role="group" aria-label="Viewport Toggle">
-            <button id="view-desktop" class="toggle-btn active" type="button" aria-pressed="true">Desktop Email (600px)</button>
+            <button id="view-desktop" class="toggle-btn active" type="button" aria-pressed="true">Desktop (600px)</button>
             <button id="view-mobile" class="toggle-btn" type="button" aria-pressed="false">Mobile (375px)</button>
           </div>
+          <button id="btn-pause" class="replay-btn" type="button" aria-pressed="false">Pause Animation</button>
+          <button id="btn-replay" class="replay-btn" type="button">Replay Entrance</button>
         </div>
       </div>
       <div class="preview-stage">
@@ -1187,6 +1191,16 @@ ${buildEmailBodyInner(data, assets)}
       btn.textContent = animationPaused ? "Resume Animation" : "Pause Animation";
     }
 
+    function syncVariantUI() {
+      const isTop = document.getElementById("f-logo-pos").value === "top";
+      const btnBottom = document.getElementById("variant-bottom");
+      const btnTop = document.getElementById("variant-top");
+      btnBottom.classList.toggle("active", !isTop);
+      btnBottom.setAttribute("aria-pressed", String(!isTop));
+      btnTop.classList.toggle("active", isTop);
+      btnTop.setAttribute("aria-pressed", String(isTop));
+    }
+
     function updatePreview() {
       const data = getFields();
       const assets = resolveAssets(data.baseUrl, "preview");
@@ -1206,7 +1220,24 @@ ${buildEmailBodyInner(data, assets)}
       el.addEventListener("input", updatePreview);
     });
     document.querySelectorAll("select").forEach((el) => {
-      el.addEventListener("change", updatePreview);
+      el.addEventListener("change", () => {
+        syncVariantUI();
+        updatePreview();
+      });
+    });
+
+    document.getElementById("variant-bottom").addEventListener("click", () => {
+      document.getElementById("f-logo-pos").value = "bottom";
+      syncVariantUI();
+      updatePreview();
+      setStatus("Switched to Variant 1: Logo at Bottom.");
+    });
+
+    document.getElementById("variant-top").addEventListener("click", () => {
+      document.getElementById("f-logo-pos").value = "top";
+      syncVariantUI();
+      updatePreview();
+      setStatus("Switched to Variant 2: Logo Before Happy Holidays.");
     });
 
     document.getElementById("btn-pause").addEventListener("click", () => {
@@ -1373,6 +1404,7 @@ ${buildEmailBodyInner(data, assets)}
     if (urlVariant === "top-logo") {
       document.getElementById("f-logo-pos").value = "top";
     }
+    syncVariantUI();
     syncPauseBtn();
     updatePreview();
   </script>
