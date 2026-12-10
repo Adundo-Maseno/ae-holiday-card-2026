@@ -250,15 +250,13 @@ def main() -> int:
     assert 'width="520" bgcolor' not in email_html, "Legacy 520px portrait card shell still in email-template.html"
     assert "#EDF2EC" not in email_html, "Unexpected outer #EDF2EC canvas wrapper in email-template.html"
     for removed in [
-        "Our offices will be closed",
-        "Dec 21, 2026",
         "info@agri-experience.com",
         "+254 (20) 2626888",
         "olive-glass-clay",
         "clay-contact-pill",
     ]:
-        assert removed not in email_html, f"Removed closure/contact artifact still present in email-template.html: {removed!r}"
-        assert removed not in index_html, f"Removed closure/contact artifact still present in index.html: {removed!r}"
+        assert removed not in email_html, f"Removed contact/legacy artifact still present in email-template.html: {removed!r}"
+        assert removed not in index_html, f"Removed contact/legacy artifact still present in index.html: {removed!r}"
 
     # Anti-AI-slop & forbidden pattern checks
     for forbidden in [
@@ -268,22 +266,26 @@ def main() -> int:
     ]:
         assert forbidden not in email_html, f"Forbidden anti-pattern found in email-template.html: {forbidden!r}"
 
-    # Required Agri Experience Limited copy, signature & website
+    # Required Agri Experience Limited copy, signature, office closure & website
     for phrase in [
         "Happy",
         "HOLIDAYS",
-        "Christmas Greetings from Agri Experience Limited!",
+        "Greetings from Agri Experience Limited!",
         "As the year comes to a close, we want to thank you sincerely for your trust, friendship, and partnership.",
         "May this festive season bring you and your loved ones joy, peace, laughter, and precious moments together.",
         "We look forward to another year of growing together and",
         "making every season count!",
         "With warmest wishes,",
         "Agri Experience Family",
+        "Our offices will be closed:",
+        "Dec 21, 2026",
+        "Jan 6, 2027",
         'href="https://www.agri-experience.com"',
     ]:
         assert phrase in email_html, f"Missing required copy in email-template.html: {phrase!r}"
 
     for stale in [
+        "Christmas",
         "Warm Christmas Greetings",
         "We wish you a wonderful Christmas and a New Year",
         "Mulemia Maina",
@@ -299,6 +301,8 @@ def main() -> int:
         ("HOLIDAYS display (#2078A0 on #FAFAFA)", hex_to_rgb("#2078A0"), card_bg, 4.5),
         ("Lead greeting / name (#144B66 on #FAFAFA)", hex_to_rgb("#144B66"), card_bg, 7.0),
         ("Greeting body (#1F4A38 on #FAFAFA)", hex_to_rgb("#1F4A38"), card_bg, 7.0),
+        ("Closure heading (#FFFFFF on #2A7A3B)", hex_to_rgb("#FFFFFF"), hex_to_rgb("#2A7A3B"), 4.5),
+        ("Closure dates (#FFFFFF on #144B66)", hex_to_rgb("#FFFFFF"), hex_to_rgb("#144B66"), 7.0),
     ]
     for label, fg, bg, minimum in contrast_checks:
         ratio = contrast_ratio(fg, bg)
@@ -331,10 +335,14 @@ def main() -> int:
         "f-signoff",
         "f-sender-name",
         "f-sender-role",
+        "f-closure-label",
+        "f-closure-dates",
         "f-website-url",
         "f-base-url",
         "Desktop Email (600px)",
-        "Christmas Greetings from Agri Experience Limited!",
+        "Greetings from Agri Experience Limited!",
+        "Our offices will be closed:",
+        "Dec 21, 2026",
         "Agri Experience Family",
         "#48A858",
         "#2078A0",
